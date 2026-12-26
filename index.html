@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4c7a67">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Steady 2027">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Steady 2027</title>
+<style>
+/* ============ STYLES (look & feel). Colors come from CSS variables so palettes can swap them. ============ */
+:root{--accent:#4c7a67;--accent2:#d4a5a0;--tint:#e8f0ea;--on:#fff;--ink:#22302a;--muted:#667770;--card:#fff;--bg:color-mix(in srgb,var(--tint) 45%,#fff);--line:rgba(0,0,0,.09);--ok:#3d8a5f;--warn:#b9772c;--r:18px;--shadow:0 2px 10px rgba(0,0,0,.06)}
+html[data-mode=dark]{--ink:#eaf0ec;--muted:#9aaba3;--card:#1d2522;--bg:color-mix(in srgb,var(--tint) 10%,#0f1412);--line:rgba(255,255,255,.1);--shadow:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:0 auto;padding:0 14px 20px}
+h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:1.15rem;margin:22px 2px 10px}
+h3{font-size:1rem}
+p{margin:6px 0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}.small{font-size:.85rem}.center{text-align:center}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin:10px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{min-height:48px;padding:10px 18px;border-radius:14px;border:0;background:var(--accent);color:var(--on);font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.soft{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--ink)}
+.btn.danger{background:#b54a4a;color:#fff}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:.9rem}
+.btn.block{width:100%}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:.9rem}
+.chip.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;background:color-mix(in srgb,var(--accent) 16%,var(--card));color:var(--ink)}
+input[type=text],input[type=url],input[type=number],input[type=date],select,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+textarea{min-height:70px;resize:vertical}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+.seg{display:flex;background:color-mix(in srgb,var(--accent) 12%,var(--card));border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;font-weight:600}
+.seg button.on{background:var(--accent);color:var(--on)}
+/* hero */
+.hero{margin:0 -14px;padding:calc(env(safe-area-inset-top) + 26px) 18px 22px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));background-size:cover;background-position:center;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero.img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.55))}
+.hero>*{position:relative}
+.hero .date{opacity:.9;font-size:.9rem}.hero h1{font-size:1.6rem;margin:2px 0 6px}
+.badge{display:inline-block;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:5px 12px;border-radius:99px;font-size:.85rem;margin:6px 6px 0 0}
+.why{position:relative;border-radius:var(--r);overflow:hidden;margin:12px 0;min-height:150px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+.why img{width:100%;height:210px;object-fit:cover;display:block}
+.why .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6));font-weight:600}
+.why.q{padding:22px;font-size:1.1rem;font-weight:600;display:flex;align-items:center}
+.banner{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--accent) 16%,var(--card));border:1px solid var(--line)}
+.banner.warn{background:color-mix(in srgb,var(--warn) 18%,var(--card))}
+.bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 15%,var(--card));overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.stat{text-align:center}.stat b{display:block;font-size:1.4rem}
+/* habits */
+.hab{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;margin:6px 0}
+.hab .chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;color:transparent;font-weight:700}
+.hab.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.hab.on .chk{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.hab small{display:block;color:var(--muted)}
+.hab.mvd b::after{content:" ★";color:var(--warn)}
+.meals3{display:flex;gap:6px;margin:0 0 6px 42px}.meals3 .chip{flex:1;justify-content:center;padding:4px 6px}
+/* workout */
+.move h3{display:flex;justify-content:space-between;gap:8px}
+.move select{margin:8px 0 0}
+.target{font-weight:700;color:var(--accent)}
+.last{font-size:.85rem;color:var(--muted);margin:4px 0 8px}
+.nudge{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-radius:12px;padding:8px 12px;margin:8px 0;font-size:.9rem}
+.setrow{display:grid;grid-template-columns:52px 1fr 1fr;gap:8px;align-items:center;margin:8px 0}
+.setn{height:52px;border-radius:14px;border:2px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;font-size:1.05rem}
+.setrow.done .setn{background:var(--accent);color:var(--on)}
+.stp{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.stp button{width:44px;border:0;background:color-mix(in srgb,var(--accent) 12%,var(--card));font-size:1.4rem;font-weight:700}
+.stp input{border:0;border-radius:0;text-align:center;min-height:52px;padding:0;min-width:0;font-weight:700;font-size:1.05rem;background:transparent}
+.stp small{display:none}
+.unitlbl{font-size:.7rem;color:var(--muted);text-align:center}
+details.how{margin-top:8px}details.how summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:36px;display:flex;align-items:center}
+details.how ul{margin:4px 0 0;padding-left:20px}details.how li{margin:3px 0}
+/* weeks */
+.wk{display:grid;grid-template-columns:62px 1fr 44px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.wk.cur{background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:10px}
+.dots{display:flex;gap:5px}.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.dot.full{background:var(--accent);border-color:var(--accent)}.dot.half{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%);border-color:var(--accent)}.dot.miss{border-color:var(--warn)}
+.spark{width:100%;height:90px}.sparklbl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+/* ideas / vision */
+.idea h3{font-size:1rem}.idea .row{margin-top:8px}
+.star{background:none;border:0;font-size:1.5rem;min-width:44px;min-height:44px;color:var(--warn)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tile img{width:100%;height:130px;object-fit:cover;display:block}
+.tile .in{padding:8px}.tile .btn{min-height:36px;padding:4px 8px;font-size:.8rem}
+.sw{display:flex;gap:6px;margin:8px 0}.sw i{flex:1;height:36px;border-radius:10px;border:1px solid var(--line)}
+.pal{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:linear-gradient(135deg,var(--a),var(--b))}
+.pal.on{border-color:var(--ink)}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-size:.68rem;color:var(--muted)}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--accent);font-weight:700}
+/* overlays */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#modal.open{display:flex}
+#sheet{background:var(--card);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:600px;margin:auto;background:#222;color:#fff;padding:12px 16px;border-radius:14px;z-index:60;display:none}
+.test{padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}.pass{color:var(--ok)}.fail{color:#c0392b;font-weight:700}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main id="view" aria-live="polite"></main>
+<nav id="nav" aria-label="Main"></nav>
+<div id="modal" role="dialog" aria-modal="true"><div id="sheet"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   ██████  DATA BLOCK — EDIT THIS PART TO CHANGE YOUR PLAN  ██████
+   Everything about your plan lives in the PLAN object below. The app
+   code further down only READS it, so you never need to touch the code.
+   Tips:
+   • Keep commas between items and keep quotes ' ' around text.
+   • After editing, open the app and tap Progress → "Run self-tests".
+     It will tell you in plain words if something in this block is off
+     (e.g. an exercise name that doesn't exist).
+   • Your saved history is stored separately, so editing the plan never
+     deletes past workouts or check-ins.
+   ===================================================================== */
+const PLAN = {
+  planName: 'Steady 2027',
+  startDate: '2026-12-28',          // Monday of Week 1 (YYYY-MM-DD)
+  heightIn: 64,                      // 5'4" — used for BMI. Change if needed.
+
+  /* ---- WEEKLY LAYOUT ------------------------------------------------
+     Which activity falls on which weekday. 0 = Sunday, 1 = Monday ... 6 = Saturday.
+     Values must match a key in "activities" below. You can also swap any single
+     day from the Today screen without editing this. */
+  weekLayout: { 1:'lift', 2:'soulcycle', 3:'lift', 4:'pilates', 5:'arms', 6:'walk', 0:'rest' },
+
+  /* ---- ACTIVITIES ---------------------------------------------------
+     isLift:true means the Workout tab's six-move session is "today's workout". */
+  activities: {
+    lift:      { label:'Full-body strength', emoji:'🏋️', isLift:true, desc:'Six moves, same session as the other lifting day. Go to the Workout tab.' },
+    soulcycle: { label:'SoulCycle class',    emoji:'🚴‍♀️', desc:'Ride to the beat. Cardio + mindset.' },
+    pilates:   { label:'Hot pilates or yoga class', emoji:'🧘‍♀️', desc:'Strength, flexibility and breath.' },
+    arms:      { label:'Arm workout / low-impact home workout', emoji:'💪', desc:'Try an Arms or Short full body idea from the Ideas tab (about 20–30 min).' },
+    walk:      { label:'Walk day (free choice)', emoji:'🚶‍♀️', desc:'Steps are the star today. Add a mobility or core idea if you feel like it.' },
+    rest:      { label:'Rest day + 10-min neck & mobility', emoji:'🌿', desc:'Do 10 minutes of neck and mobility work (see Ideas → Neck/posture). Rest is part of the plan.' }
+  },
+
+  /* ---- HABITS (the daily/weekly checklist) --------------------------
+     id must be one of: steps, workout, protein, meals, dry, read, gratitude.
+     (Adding brand-new kinds of habit needs code; reordering/renaming is safe.) */
+  habits: [
+    { id:'steps',    label:'10,000 steps',               sub:'Your daily minimum' },
+    { id:'workout',  label:"Today's workout / class",    sub:'' },        // label is replaced by the day's activity
+    { id:'protein',  label:'Protein target hit',         sub:'' },
+    { id:'meals',    label:'Three meals on schedule',    sub:'' },
+    { id:'dry',      label:'Alcohol-free day',           sub:'Dry January', onlyWhen:'dry' },
+    { id:'read',     label:'Read 10 pages',              sub:'' },
+    { id:'gratitude',label:'Gratitude line written',     sub:'Fill in below' }
+  ],
+
+  /* ---- MINIMUM VIABLE DAY -------------------------------------------
+     The non-negotiables. A day with all of these done keeps your streak alive,
+     even if everything else slipped. Use habit ids from the list above. */
+  minimumViableDay: ['steps', 'workout', 'protein'],
+  /* Grace: how many missed days per rolling 7 days are forgiven without breaking the streak. */
+  graceDaysPerWeek: 1,
+
+  /* ---- DRY JANUARY (can be changed later in Progress → Settings) ---- */
+  dryJanuary: { start:'2027-01-01', end:'2027-01-31', continueAfter:false },
+
+  /* ---- NUTRITION ----------------------------------------------------
+     Protein range in grams per day. 130 lb ≈ 59 kg; 1.6–2.2 g/kg ≈ 95–130 g. */
+  nutrition: {
+    proteinLow: 95, proteinHigh: 130,
+    rationale: 'About 1.6–2.2 g of protein per kg of body weight (≈ 95–130 g for you) helps keep and build muscle while losing fat.',
+    disclaimer: 'A general guideline, not medical advice. Ask a doctor or registered dietitian if you have health conditions.',
+    /* Quick-add buttons. name + grams. Grams can also be edited in Progress → Settings. */
+    sources: [
+      { name:'Greek yogurt (1 cup)', g:20 }, { name:'Cottage cheese (½ cup)', g:14 }, { name:'Egg', g:6 },
+      { name:'Tofu (150 g)', g:15 }, { name:'Tempeh (100 g)', g:19 }, { name:'Lentils (1 cup cooked)', g:18 },
+      { name:'Beans (½ cup)', g:8 }, { name:'Edamame (1 cup)', g:17 }, { name:'Protein oats', g:20 },
+      { name:'Protein shake', g:25 }, { name:'Milk (1 cup)', g:8 }, { name:'Peanut butter (2 tbsp)', g:7 },
+      { name:'Purple Carrot dinner', g:25 }
+    ]
+  },
+
+  /* ---- MEAL TIMING --------------------------------------------------
+     time is 24-hour HH:MM. track:0/1/2 = one of the three meals you tick off.
+     when:'lift' = only shown on lifting days. Add/remove rows freely. */
+  meals: [
+    { id:'breakfast', label:'Breakfast', time:'08:00', track:0, protein:'~20–25 g', note:'Protein within ~1–2 h of waking' },
+    { id:'lunch',     label:'Lunch',     time:'12:30', track:1, protein:'~20–25 g', note:'' },
+    { id:'pre',       label:'Pre-workout snack',  time:'16:30', when:'lift', protein:'~10–15 g', note:'e.g. banana + Greek yogurt' },
+    { id:'post',      label:'Post-workout protein', time:'18:30', when:'lift', protein:'~20–25 g', note:'Within ~2 h after lifting' },
+    { id:'dinner',    label:'Dinner (Purple Carrot)', time:'19:30', track:2, protein:'~25–30 g', note:'' }
+  ],
+  /* Your typical meals with rough protein estimates (grams). Estimates only. */
+  typicalMeals: [
+    { meal:'Breakfast', name:'Greek yogurt bowl with fruit & granola', g:'20–25' },
+    { meal:'Breakfast', name:'Chia pudding (add yogurt or protein powder to boost)', g:'10–15' },
+    { meal:'Breakfast', name:'Overnight oats (with Greek yogurt or protein powder)', g:'15–25' },
+    { meal:'Lunch', name:'2 eggs + toast/fruit', g:'12–14' },
+    { meal:'Lunch', name:'Avocado toast + 2 eggs', g:'15–18' },
+    { meal:'Lunch', name:'Wrap with beans, hummus or tofu', g:'15–25' },
+    { meal:'Dinner', name:'Purple Carrot meal (check the recipe card)', g:'20–30' }
+  ],
+
+  quotes: [
+    'Small, steady, kind. That is how a streak is built.',
+    'You do not need motivation today — just the next small thing.',
+    'Name one thing you are grateful for before you scroll.',
+    'Strong is built on the days you almost skipped.',
+    'Breathe in for 4, out for 6. Then begin.',
+    'Discipline is a gift to your future self.',
+    'A missed day is data, not failure. Restart with the minimum.',
+    'Notice how your body feels today. Thank it.',
+    'Progress, not perfection.',
+    'One more set is a vote for who you are becoming.'
+  ],
+
+  /* ---- DEFAULT COLOR PALETTES (you can also make your own in the Vision tab) --- */
+  palettes: [
+    { id:'sage',  name:'Sage',  accent:'#4c7a67', accent2:'#d4a5a0', tint:'#e8f0ea' },
+    { id:'blush', name:'Blush', accent:'#a8506b', accent2:'#e8b4a0', tint:'#f7e9ec' },
+    { id:'ocean', name:'Ocean', accent:'#3a7197', accent2:'#8fc1b5', tint:'#e6f0f5' },
+    { id:'dusk',  name:'Dusk',  accent:'#6b5b95', accent2:'#e0a98f', tint:'#eeeaf5' }
+  ],
+
+  /* ---- EXERCISE LIBRARY ----------------------------------------------
+     One entry per exercise; months below refer to these keys (the part before the colon).
+     name = shown name · step = +/- button size in lb · inc = suggested jump when you earn it
+     bw:true = bodyweight (no weight to add) · repStep = +/- for the reps box (default 1)
+     cues = the "how to" tips shown under each move. */
+  exercises: {
+    gobletSquat: { name:'Goblet squat', step:5, inc:5, cues:[
+      'Hold one dumbbell vertically against your chest, elbows pointing down.',
+      'Feet a little wider than hips, toes slightly turned out.',
+      'Sit down between your heels with your chest tall; knees track over your toes.',
+      'Go to parallel or deeper if it feels good, then push the floor away to stand.',
+      'Breathe in on the way down, out on the way up.'] },
+    gluteBridge: { name:'Glute bridge', step:5, inc:5, cues:[
+      'Lie on your back, knees bent, feet hip-width, heels about a hand-length from your butt.',
+      'Ribs down and a slight pelvic tuck before you lift.',
+      'Drive through your heels and squeeze your glutes until shoulders-hips-knees form a line.',
+      'Do not arch your lower back; pause 1 second at the top.',
+      'Optional: rest a dumbbell across your hips once it feels easy.'] },
+    dbOverheadPressSeated: { name:'Seated dumbbell overhead press', step:2.5, inc:2.5, cues:[
+      'Set the bench upright with full back support.',
+      'Start with dumbbells at shoulder height, palms forward or slightly inward.',
+      'Press straight up until arms are long; keep ribs down and avoid arching.',
+      'Lower slowly back to about ear level.',
+      'Exhale as you press.'] },
+    latPulldown: { name:'Lat pulldown', step:5, inc:5, cues:[
+      'Sit with thighs snug under the pad, grip just wider than your shoulders.',
+      'Lean back slightly with your chest up.',
+      'Pull the bar to your upper chest by driving your elbows down toward your ribs.',
+      'Keep shoulders away from your ears; no swinging.',
+      'Let the bar rise all the way up under control.'] },
+    lowStepUp: { name:'Low step-up', step:2.5, inc:2.5, cues:[
+      'Use a step at or below knee height; place your whole foot on it.',
+      'Push through the front heel; use the back foot as little as possible.',
+      'Stand tall at the top, then lower slowly for 2–3 seconds.',
+      'Finish all reps on one side, then switch.',
+      'Hold dumbbells at your sides once it feels easy.'] },
+    deadBug: { name:'Dead bug', bw:true, step:0, inc:0, cues:[
+      'Lie on your back, arms straight up, knees bent at 90° above your hips.',
+      'Gently press your low back into the floor and keep it there.',
+      'Slowly lower the opposite arm and leg, only as far as your back stays flat.',
+      'Exhale as you extend; return and switch sides.',
+      'Slow beats fast.'] },
+    dbRow: { name:'One-arm dumbbell row', step:2.5, inc:2.5, cues:[
+      'Place one hand and the same-side knee on a bench (or hand on bench, other foot back).',
+      'Keep your back flat and neck long.',
+      'Pull the dumbbell toward your hip, elbow close to your body.',
+      'Squeeze your shoulder blade, pause, then lower fully.',
+      'Do not twist your torso.'] },
+    bandPulldown: { name:'Band lat pulldown (home)', step:5, inc:5, cues:[
+      'Anchor a resistance band overhead on a sturdy door anchor or pull-up bar.',
+      'Kneel or sit, grip wider than shoulders, lean back slightly.',
+      'Pull elbows down toward your ribs; keep shoulders down.',
+      'Control the band back up. Use a thicker band (or two) to progress.',
+      'Log the band as a rough weight number that makes sense to you.'] },
+    legPress: { name:'Leg press', step:10, inc:10, cues:[
+      'Feet shoulder-width, mid-platform; lower back stays flat on the pad.',
+      'Lower until just before your hips start to tuck under.',
+      'Knees track over toes; never lock them out hard at the top.',
+      'Push through the whole foot; lower for 2–3 seconds.'] },
+    hipThrust: { name:'Hip thrust', step:5, inc:5, cues:[
+      'Upper back against a bench just under your shoulder blades; dumbbell or bar padded across your hips.',
+      'Feet flat, hip-width; shins vertical at the top.',
+      'Tuck your chin, ribs down; drive through your heels and squeeze your glutes.',
+      'Pause at the top, then lower under control.'] },
+    dbDeadlift: { name:'Dumbbell deadlift', step:5, inc:5, cues:[
+      'Dumbbells in front of your thighs, feet hip-width.',
+      'Push your hips back with soft knees; dumbbells slide down your legs.',
+      'Keep your back flat; stop at mid-shin or when your hamstrings stretch.',
+      'Drive your hips forward to stand; do not lean back at the top.'] },
+    inclineDbPress: { name:'Incline dumbbell press', step:2.5, inc:2.5, cues:[
+      'Bench at about 30–45°; dumbbells at chest level.',
+      'Elbows about 45° from your body (not flared wide).',
+      'Press up and slightly together; shoulder blades stay pinned back.',
+      'Lower slowly to chest level.'] },
+    floorPress: { name:'Dumbbell floor press', step:2.5, inc:2.5, cues:[
+      'Lie on the floor, knees bent, dumbbells over your chest.',
+      'Lower until your upper arms lightly touch the floor (elbows ~45° out).',
+      'Press until arms are straight; wrists stacked over elbows.',
+      'Great at home: the floor protects your shoulders.'] },
+    bentOverRow: { name:'Bent-over row', step:2.5, inc:2.5, cues:[
+      'Hinge at the hips until your torso is about 45°, back flat, soft knees.',
+      'Let the weights hang under your shoulders.',
+      'Pull elbows toward your hips and squeeze your shoulder blades.',
+      'Lower slowly; keep your neck neutral.'] },
+    reverseLunge: { name:'Reverse lunge', step:2.5, inc:2.5, cues:[
+      'Stand tall with dumbbells at your sides.',
+      'Step back and lower your back knee toward the floor.',
+      'Front shin stays near vertical; most weight on your front heel.',
+      'Push through the front foot to return. Reps shown are per side.'] },
+    stepUp: { name:'Step-up', step:2.5, inc:2.5, cues:[
+      'Use a bench or box at about knee height.',
+      'Drive up through the front heel; keep your torso tall.',
+      'Lower slowly for 2–3 seconds; do all reps on one side, then switch.',
+      'Hold dumbbells at your sides.'] },
+    farmersCarry: { name:"Farmer's carry", step:5, inc:5, repStep:5, unit:'steps', cues:[
+      'Pick up a heavy dumbbell in each hand and stand tall.',
+      'Shoulders back and down, ribs stacked over hips; squeeze the handles.',
+      'Walk with steady small steps (30–40) without leaning or swaying.',
+      'Breathe normally; set them down with a flat back.'] },
+    backSquat: { name:'Back squat', step:5, inc:5, cues:[
+      'Bar sits on your upper back (not your neck); elbows down, grip just outside shoulders.',
+      'Brace your core, sit hips back and down between your heels.',
+      'Knees track out over your toes; chest stays up.',
+      'Use the rack safeties. Start light and ask a trainer to check your form.'] },
+    deadlift: { name:'Deadlift', step:5, inc:5, cues:[
+      'Bar over mid-foot; hinge down and grip just outside your legs.',
+      'Tighten your lats ("squeeze oranges in your armpits"); back flat.',
+      'Push the floor away; keep the bar touching your legs.',
+      'Finish by squeezing glutes, not leaning back; lower by hinging hips first.',
+      'Have a trainer check your form on the first sessions.'] },
+    flatDbPress: { name:'Flat dumbbell press', step:2.5, inc:2.5, cues:[
+      'Lie on a bench, feet planted, dumbbells over your chest.',
+      'Lower until elbows are about level with the bench (45–60° from your body).',
+      'Press up; shoulder blades stay pinned back; no bouncing.'] },
+    overheadPress: { name:'Standing dumbbell overhead press', step:2.5, inc:2.5, cues:[
+      'Feet hip-width, glutes and abs tight so you do not lean back.',
+      'Dumbbells at shoulders; press straight up, head moving "through the window".',
+      'Finish with biceps near your ears; lower with control.'] },
+    weightedCrunch: { name:'Weighted crunch', step:2.5, inc:2.5, cues:[
+      'Lie on your back, knees bent, holding a light dumbbell or plate at your chest.',
+      'Chin slightly tucked; curl your ribs toward your hips and exhale.',
+      'Lower slowly; do not pull on your neck.'] }
+  },
+
+  /* ---- MONTHS --------------------------------------------------------
+     To ADD MONTH 4: copy a whole month block (from "{ id:" to its closing "}"),
+     paste it after the last month, add a comma between them, then change id, name,
+     start, end, and the exercises. Dates must follow on from the previous month.
+     setsByWeek = sets for week 1,2,3,4 of that month.
+     progression:true = show "add weight next time" nudges when you hit the top reps.
+     Each slot: slot (name), reps [low, high], perSide (true/false),
+       gym / home = list of exercise keys you can choose between (first = default). */
+  months: [
+    { id:1, name:'Month 1 · Build the habit', start:'2026-12-28', end:'2027-01-24',
+      setsByWeek:[2,2,3,3], progression:false,
+      note:'Weeks 1–2: 2 sets. Weeks 3–4: 3 sets. Learn the moves; smooth form beats heavy weight.',
+      slots:[
+        { slot:'Squat',       reps:[6,8],  gym:['gobletSquat'],            home:['gobletSquat'] },
+        { slot:'Bend / hips', reps:[8,10], gym:['gluteBridge'],            home:['gluteBridge'] },
+        { slot:'Push',        reps:[8,10], gym:['dbOverheadPressSeated'],  home:['dbOverheadPressSeated'] },
+        { slot:'Pull',        reps:[8,10], gym:['latPulldown'],            home:['dbRow','bandPulldown'] },
+        { slot:'Single leg',  reps:[8,10], perSide:true, gym:['lowStepUp'], home:['lowStepUp'] },
+        { slot:'Core (2–3 rounds)', reps:[8,10], perSide:true, gym:['deadBug'], home:['deadBug'] }
+      ] },
+    { id:2, name:'Month 2 · Add load', start:'2027-01-25', end:'2027-02-21',
+      setsByWeek:[3,3,3,3], progression:true,
+      note:'3 sets. When you hit the top of the rep range on every set, add weight next time.',
+      slots:[
+        { slot:'Squat',       reps:[6,8],  gym:['legPress','gobletSquat'],       home:['gobletSquat'] },
+        { slot:'Bend / hips', reps:[8,10], gym:['hipThrust','dbDeadlift'],       home:['hipThrust','dbDeadlift'] },
+        { slot:'Push',        reps:[8,10], gym:['inclineDbPress','floorPress'],  home:['floorPress','inclineDbPress'] },
+        { slot:'Pull',        reps:[8,10], gym:['dbRow','bentOverRow'],          home:['dbRow','bentOverRow'] },
+        { slot:'Single leg',  reps:[8,10], perSide:true, gym:['reverseLunge','stepUp'], home:['reverseLunge','stepUp'] },
+        { slot:'Core (2–3 rounds)', reps:[30,40], gym:['farmersCarry'], home:['farmersCarry'] }
+      ] },
+    { id:3, name:'Month 3 · Keep progressing', start:'2027-02-22', end:'2027-03-21',
+      setsByWeek:[3,3,3,3], progression:true,
+      note:'3 sets. Keep progressing: top of the range on all sets means add weight.',
+      slots:[
+        { slot:'Squat',       reps:[6,8],  gym:['backSquat','legPress','gobletSquat'], home:['gobletSquat'] },
+        { slot:'Bend / hips', reps:[8,10], gym:['deadlift','hipThrust'],         home:['dbDeadlift','hipThrust'] },
+        { slot:'Push',        reps:[8,10], gym:['flatDbPress','overheadPress'],  home:['floorPress','overheadPress'] },
+        { slot:'Pull',        reps:[8,10], gym:['bentOverRow','dbRow'],          home:['bentOverRow','dbRow'] },
+        { slot:'Single leg',  reps:[8,10], perSide:true, gym:['stepUp','reverseLunge'], home:['stepUp','reverseLunge'] },
+        { slot:'Core (2–3 rounds)', reps:[10,12], gym:['weightedCrunch'], home:['weightedCrunch'] }
+      ] }
+  ],
+
+  /* ---- IDEAS LIBRARY ---------------------------------------------------
+     To add an idea: copy a line, change cat / by / title / url. Keep each url unique
+     (it is used to remember your favorites). */
+  ideas: {
+    workout: [
+      { cat:'Full body', by:'Aubri & Liv', title:'Walking plus full-body strength', url:'https://www.instagram.com/reel/DfpTHfsIPDI/' },
+      { cat:'Upper body', by:'Monetzamora', title:'Dumbbell-only upper body', url:'https://www.instagram.com/reel/DYfUHouRZo6/' },
+      { cat:'Core', by:'Soph Mosca', title:'Pilates ab series', url:'https://www.instagram.com/reel/DYlUNNJvO9s/' },
+      { cat:'Mobility', by:'Move Mindful Studio', title:'Posture and mobility reset', url:'https://www.instagram.com/reel/DgBsGiAuUMb/' },
+      { cat:'Feet/ankles', by:'Back Pain Academy', title:'Tib raises', url:'https://www.instagram.com/reel/DfnBIigsvp2/' },
+      { cat:'Full body', by:'Maia Henry', title:'Pilates with weights / dumbbell-only sculpt', url:'https://www.instagram.com/reel/DXIHRZ7DMAr/' },
+      { cat:'Arms', by:'Greta Louise Tomé + Melissa Wood', title:'3 lb weight arm routine', url:'https://www.instagram.com/reel/DfpxwRAqaxo/' },
+      { cat:'Glutes/legs', by:'Kyle Russell Hoffman + Greta', title:'Ankle-weight leg/glute burn', url:'https://www.instagram.com/p/DcjkSjgGKOT/' },
+      { cat:'Neck/posture', by:'Dariia Smiles', title:'Neck/posture exercises', url:'https://www.instagram.com/reel/DgIQzXkRl0c/' },
+      { cat:'Cardio', by:'The Little Blonde Yogi', title:'Olivia Rodrigo treadmill workout', url:'https://www.instagram.com/reel/De5Rlmfv01E/' },
+      { cat:'Legs', by:'Corrina Dunne', title:'20-minute reformer-style leg class', url:'https://www.instagram.com/reel/DhBxPfPB43h/' },
+      { cat:'Upper body', by:'Kaila Wenn', title:'Arm/upper-body session', url:'https://www.instagram.com/reel/DITpg_Pxw-6/' },
+      { cat:'Core', by:'Sophia Cepero', title:'Weekly Pilates core, 1 min per exercise, 2–3 rounds', url:'https://www.instagram.com/reel/DAJmkf5P4B0/' },
+      { cat:'Back/mobility', by:'Lils', title:'Ballet back routine', url:'https://www.instagram.com/reel/Dd-KNXbu5pp/' },
+      { cat:'Short full body', by:'Pilates with Cris', title:'10-minute full-body mat Pilates', url:'https://www.instagram.com/reel/DFK562kK9oz/' },
+      { cat:'Full body', by:'Kyle Russell Hoffman', title:'Minimal-equipment full body', url:'https://www.instagram.com/p/DTlQMWFFAak/' },
+      { cat:'Chest/arms/core', by:'Laura Lino Gains', title:'Upper-body and core combo', url:'https://www.instagram.com/reel/DWMSh1AgIIR/' },
+      { cat:'Glutes', by:'Kyle Russell Hoffman', title:'Ankle weights, time under tension', url:'https://www.instagram.com/p/DbtJCPulKEV/' },
+      { cat:'Longer class', by:'Anushka Tyagi', title:'45-minute Pilates x strength', url:'https://www.instagram.com/reel/DKBF-zQv5jZ/' },
+      { cat:'Mindset', by:'Ana Wolfermann', title:'Start small, embrace discomfort', url:'https://www.instagram.com/reel/DCHFAY4uZSl/' },
+      { cat:'Mindset', by:'Cali Fuller', title:'Showing up without relying on motivation', url:'https://www.instagram.com/reel/Dc1XATdBLBH/' }
+    ],
+    food: [
+      { cat:'Drink', title:'Iced salted maple latte with vanilla cold foam', url:'https://www.instagram.com/reel/DfmIzwGOfVs/' },
+      { cat:'Breakfast', title:'Earl Grey spreadable yogurt / London-fog style', url:'https://www.instagram.com/reel/Dd4I8ReO1lB/' },
+      { cat:'Lunch', title:'Dense bean salad', url:'https://www.instagram.com/reel/DZc5rDASN1l/' },
+      { cat:'Dinner', title:'High-protein tomato basil soup', url:'https://www.instagram.com/reel/Dco5QdGvWDo/' },
+      { cat:'Bake', title:'Banana bread', url:'https://www.instagram.com/reel/DXZhOoZjs4N/' },
+      { cat:'Drink', title:'Salted caramel banana syrup for coffee', url:'https://www.instagram.com/reel/DZVlYJNvryJ/' },
+      { cat:'Breakfast', title:'Jalapeño popper cottage-cheese breakfast toast', url:'https://www.instagram.com/reel/Dd1kK-SximZ/' },
+      { cat:'Lunch', title:'Crispy rice salad with Asian tahini dressing', url:'https://www.instagram.com/reel/DTI3mNAjjuQ/' },
+      { cat:'Dinner', title:'Caramelized onion ditalini pasta', url:'https://www.instagram.com/reel/DPrtgqnEiv2/' },
+      { cat:'Bake', title:'Earl Grey and lemon curd yoghurt loaf', url:'https://www.instagram.com/reel/DVx7qb_DUKt/' },
+      { cat:'Drink', title:'Carrot cake latte idea', url:'https://www.instagram.com/reel/DeCX0twPmXR/' },
+      { cat:'Breakfast', title:'Tiramisu baked oats', url:'https://www.instagram.com/reel/DbtDIUANsNJ/' },
+      { cat:'Lunch', title:'Jennifer Aniston-style salad', url:'https://www.instagram.com/reel/CeepDQuAEdL/' },
+      { cat:'Dinner', title:'Greek-style nachos (keep it vegetarian)', url:'https://www.instagram.com/reel/C-dh_OuSiKg/' },
+      { cat:'Treat', title:'Vegan pumpkin slice-and-bake cookies', url:'https://www.instagram.com/reel/DehX3pxRIB4/' },
+      { cat:'Drink', title:'Iced cappuccino', url:'https://www.instagram.com/reel/DfDPXIYi0a3/' },
+      { cat:'Breakfast', title:'Vanilla matcha protein mousse', url:'https://www.instagram.com/reel/DAavrM3Im3m/' },
+      { cat:'Lunch', title:'Cold tahini noodle salad', url:'https://www.instagram.com/p/CP1CQE3hSWU/' },
+      { cat:'Dinner', title:'Cottage cheese tacos', url:'https://www.instagram.com/reel/C_a10qBP874/' },
+      { cat:'Dessert', title:'No-bake mango lime cheesecake', url:'https://www.instagram.com/p/DZXGuMmkvau/' },
+      { cat:'Dessert', title:'3-ingredient upside-down apple tarts', url:'https://www.instagram.com/reel/DdRklWghvm9/' }
+    ],
+    staples: ['Coffee/espresso','Milk or alt milk','Maple syrup','Bananas','Earl Grey tea','Yogurt','Cottage cheese','Eggs','Oats','Chia','Beans/lentils','Rice','Tahini','Lemons','Tomatoes','Basil','Pasta','Sourdough','Jalapeños','Cheddar','Pumpkin spice','Apples','Mango','Lime','Cardamom'],
+    note: "A menu drawn from my saves, not medical or nutrition advice. Creator claims aren't verified. Stop and get qualified help for pain, tingling, dizziness, or persistent symptoms."
+  }
+};
+/* ===================== END OF DATA BLOCK ===================== */
+
+
+/* =====================================================================
+   APP CODE — you should not need to edit below this line.
+   ===================================================================== */
+const SCHEMA = 1;                      // Saved-data version. Bump when the SAVED shape changes (see MIGRATIONS).
+const KEY = 'steady2027.state', VKEY = 'steady2027.vision', BKEY = 'steady2027.backup';
+
+/* ---------- tiny helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const fmtDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseDate = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const dayNum = s => { const [y,m,d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m-1, d) / 864e5); };
+const fromDayNum = n => { const x = new Date(n * 864e5); return `${x.getUTCFullYear()}-${pad(x.getUTCMonth()+1)}-${pad(x.getUTCDate())}`; };
+const addDays = (s, n) => fromDayNum(dayNum(s) + n);
+const dow = s => parseDate(s).getDay();
+function todayStr() {                  // "?date=2027-01-12" in the address lets you preview another day.
+  const m = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  return m ? m[1] : fmtDate(new Date());
+}
+const longDate = s => parseDate(s).toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
+const shortDate = s => parseDate(s).toLocaleDateString(undefined, { month:'short', day:'numeric' });
+const fmtTime = t => { const [h,m] = t.split(':').map(Number); return `${h%12||12}:${pad(m)} ${h<12?'AM':'PM'}`; };
+const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const deepEqual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/* ---------- pure logic (also covered by the self-tests) ---------- */
+
+/* Which month / week is a date in? status: before | during | after the whole plan. */
+function resolvePlanDate(plan, date) {
+  const first = plan.months[0], last = plan.months[plan.months.length - 1];
+  const status = date < first.start ? 'before' : date > last.end ? 'after' : 'during';
+  let month = status === 'before' ? first : [...plan.months].reverse().find(m => m.start <= date) || first;
+  let week;
+  if (status === 'before') week = 1;
+  else if (status === 'after') week = Math.ceil((dayNum(month.end) - dayNum(month.start) + 1) / 7);
+  else week = Math.max(1, Math.floor((dayNum(date) - dayNum(month.start)) / 7) + 1);
+  return { month, weekInMonth: week, weekOverall: Math.floor((dayNum(date) - dayNum(plan.startDate)) / 7) + 1,
+           status, daysUntilStart: dayNum(plan.startDate) - dayNum(date) };
+}
+const setsFor = (month, week) => month.setsByWeek[clamp(week, 1, month.setsByWeek.length) - 1];
+
+/* "Add weight next time?" Returns {add, to} or null. sets = [{w,r,done}] from the latest session. */
+function progressionNudge(sets, reps, targetSets, inc, progressionOn, bodyweight) {
+  if (!progressionOn || bodyweight || !inc) return null;
+  const done = (sets || []).filter(s => s.done);
+  if (done.length < targetSets || !done.length) return null;
+  if (!done.every(s => num(s.r) >= reps[1])) return null;
+  const base = Math.min(...done.map(s => num(s.w)));
+  return base > 0 ? { add: inc, to: base + inc } : null;
+}
+
+/* Streak with grace days. isOk(dateStr) says whether that day met the minimum viable day.
+   Today never breaks the streak (the day isn't over). Missed days are forgiven up to `grace` per 7 days. */
+function streakInfo(isOk, first, today, grace) {
+  let cur = 0, best = 0; const forgiven = [];
+  for (let d = dayNum(first); d <= dayNum(today); d++) {
+    if (isOk(fromDayNum(d))) { cur++; best = Math.max(best, cur); }
+    else if (d === dayNum(today)) { /* still in progress */ }
+    else if (cur > 0 && forgiven.filter(f => d - f < 7).length < grace) forgiven.push(d);
+    else cur = 0;
+  }
+  return { current: cur, best };
+}
+
+/* Schema migrations: MIGRATIONS[n] upgrades data from version n to n+1. Never delete old fields. */
+const MIGRATIONS = {
+  0: s => { s.settings = s.settings || {}; s.days = s.days || {}; s.lifts = s.lifts || {}; return s; }   // v0 → v1
+};
+function fillDefaults(t, d) {          // adds any missing keys from defaults, never overwrites yours
+  for (const k of Object.keys(d)) {
+    if (t[k] === undefined) t[k] = JSON.parse(JSON.stringify(d[k]));
+    else if (d[k] && typeof d[k] === 'object' && !Array.isArray(d[k]) && t[k] && typeof t[k] === 'object') fillDefaults(t[k], d[k]);
+  }
+  return t;
+}
+const defaultState = () => ({ v: SCHEMA, created: fmtDate(new Date()), days: {}, lifts: {}, favorites: [], staples: {}, swaps: {},
+  settings: { mode:'gym', theme:'auto', palette: PLAN.palettes[0].id, override:{ month:null, week:null }, exChoice:{},
+              remind:false, dryJan:{ ...PLAN.dryJanuary }, proteinG:{} } });
+const defaultVision = () => ({ v:1, images:[], headerId:null, pinterest:{ link:'', embed:false }, customPalettes:[] });
+function migrate(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { state: defaultState(), newer: false };
+  let v = Number(obj.v) || 0;
+  if (v > SCHEMA) return { state: obj, newer: true };
+  while (v < SCHEMA) { obj = MIGRATIONS[v](obj); v++; obj.v = v; }
+  return { state: fillDefaults(obj, defaultState()), newer: false };
+}
+
+/* Export / import */
+function buildExport(state, vision) {
+  return JSON.stringify({ app:'steady2027', exportedAt:new Date().toISOString(), schema:SCHEMA, state, vision }, null, 1);
+}
+function parseImport(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { return { ok:false, error:"That file isn't a valid backup (couldn't read it)." }; }
+  if (!o || o.app !== 'steady2027' || !o.state || typeof o.state !== 'object') return { ok:false, error:"That file isn't a Steady 2027 backup." };
+  const m = migrate(o.state);
+  if (m.newer) return { ok:false, error:'That backup was made by a newer version of the app. Update the app first.' };
+  const vis = fillDefaults(o.vision && typeof o.vision === 'object' ? o.vision : {}, defaultVision());
+  vis.images = (Array.isArray(vis.images) ? vis.images : []).filter(i => i && typeof i.src === 'string' && /^(data:image\/|https?:\/\/)/.test(i.src));
+  return { ok:true, state:m.state, vision:vis };
+}
+
+/* Colors: find dominant colors in raw RGBA pixel data, then build a palette. */
+function dominantColors(px, n = 5) {
+  const buckets = new Map();
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i+3] < 128) continue;
+    const k = (px[i] >> 4) << 8 | (px[i+1] >> 4) << 4 | (px[i+2] >> 4);
+    const b = buckets.get(k) || { c:0, r:0, g:0, b:0 }; b.c++; b.r += px[i]; b.g += px[i+1]; b.b += px[i+2]; buckets.set(k, b);
+  }
+  const list = [...buckets.values()].map(b => { const r = b.r/b.c, g = b.g/b.c, bl = b.b/b.c;
+    const mx = Math.max(r,g,bl), mn = Math.min(r,g,bl), sat = mx ? (mx-mn)/mx : 0;
+    return { r, g, b:bl, score: b.c * (0.35 + sat) }; }).sort((a, b) => b.score - a.score);
+  const out = [];
+  for (const c of list) { if (out.every(o => Math.hypot(o.r-c.r, o.g-c.g, o.b-c.b) > 60)) out.push(c); if (out.length >= n) break; }
+  return out.map(c => '#' + [c.r, c.g, c.b].map(v => pad(Math.round(v).toString(16))).join(''));
+}
+const hexToRgb = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+const lum = h => { const [r,g,b] = hexToRgb(h).map(v => { v /= 255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); }); return .2126*r + .7152*g + .0722*b; };
+const satOf = h => { const [r,g,b] = hexToRgb(h); const mx = Math.max(r,g,b), mn = Math.min(r,g,b); return mx ? (mx-mn)/mx : 0; };
+function paletteFromColors(cols) {     // accent must be dark enough for white text, tint = lightest swatch
+  const usable = cols.filter(c => lum(c) < .3 && lum(c) > .02).sort((a, b) => satOf(b) - satOf(a));
+  const accent = usable[0] || cols.slice().sort((a, b) => lum(a) - lum(b))[0] || '#4c7a67';
+  const rest = cols.filter(c => c !== accent);
+  const accent2 = rest.sort((a, b) => satOf(b) - satOf(a))[0] || accent;
+  const tint = cols.slice().sort((a, b) => lum(b) - lum(a))[0] || '#eef3ef';
+  return { accent, accent2, tint };
+}
+const bmi = (lb, inches) => Math.round(703 * lb / (inches * inches) * 10) / 10;
+
+/* Sanity-check the data block and return a list of plain-language problems (empty = all good). */
+function validatePlan(p) {
+  const bad = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.startDate)) bad.push('startDate must look like 2026-12-28.');
+  p.months.forEach((m, mi) => {
+    if (!(m.start <= m.end)) bad.push(`${m.name}: start date is after end date.`);
+    if (mi && m.start <= p.months[mi-1].end) bad.push(`${m.name}: starts before the previous month ends.`);
+    if (!Array.isArray(m.setsByWeek) || !m.setsByWeek.length) bad.push(`${m.name}: setsByWeek is missing.`);
+    (m.slots || []).forEach(s => {
+      if (!Array.isArray(s.reps) || s.reps.length !== 2 || !(s.reps[0] <= s.reps[1])) bad.push(`${m.name} / ${s.slot}: reps must be like [6,8].`);
+      ['gym','home'].forEach(k => { if (!Array.isArray(s[k]) || !s[k].length) bad.push(`${m.name} / ${s.slot}: ${k} needs at least one exercise.`);
+        (s[k] || []).forEach(id => { if (!p.exercises[id]) bad.push(`${m.name} / ${s.slot}: exercise "${id}" is not in the exercise library.`); }); });
+    });
+  });
+  for (let d = 0; d < 7; d++) if (!p.activities[p.weekLayout[d]]) bad.push(`weekLayout day ${d}: unknown activity "${p.weekLayout[d]}".`);
+  p.minimumViableDay.forEach(id => { if (!p.habits.some(h => h.id === id)) bad.push(`minimumViableDay: "${id}" is not a habit.`); });
+  p.meals.forEach(m => { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)) bad.push(`Meal "${m.label}": time must look like 08:00.`); });
+  ['workout','food'].forEach(k => p.ideas[k].forEach(i => { if (!i.url || !i.cat || !i.title) bad.push(`Ideas (${k}): every idea needs cat, title and url.`); }));
+  return bad;
+}
+
+/* ICS (calendar) export for the meal schedule. */
+function buildICS(plan, planStart) {
+  const last = plan.months[plan.months.length - 1].end.replace(/-/g, '');
+  const code = ['SU','MO','TU','WE','TH','FR','SA'];
+  const liftDays = Object.keys(plan.weekLayout).filter(d => plan.activities[plan.weekLayout[d]].isLift).map(Number);
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Steady 2027//EN','CALSCALE:GREGORIAN'];
+  plan.meals.forEach(m => {
+    let start = planStart, rule = 'FREQ=DAILY';
+    if (m.when === 'lift') {
+      if (!liftDays.length) return;
+      while (!liftDays.includes(dow(start))) start = addDays(start, 1);
+      rule = 'FREQ=WEEKLY;BYDAY=' + liftDays.map(d => code[d]).join(',');
+    }
+    L.push('BEGIN:VEVENT', `UID:steady2027-${m.id}@local`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,
+      `DTSTART:${start.replace(/-/g,'')}T${m.time.replace(':','')}00`, 'DURATION:PT15M', `RRULE:${rule};UNTIL=${last}T235959`,
+      `SUMMARY:${m.label}${m.protein ? ' (' + m.protein + ' protein)' : ''}`, 'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY',`DESCRIPTION:${m.label}`,'END:VALARM','END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.join('\r\n');
+}
+
+/* ---------- storage (every read/write is guarded) ---------- */
+let S, V, storageOK = true, startupNotes = [];
+const mem = {};                        // fallback if localStorage is blocked (e.g. some private modes)
+function rawGet(k) { try { return localStorage.getItem(k); } catch (e) { storageOK = false; return mem[k] ?? null; } }
+function rawSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { mem[k] = v; return false; } }
+let lastSaveWarn = 0;
+function warnSave(e) {
+  if (Date.now() - lastSaveWarn < 8000) return; lastSaveWarn = Date.now();
+  toast("⚠️ Couldn't save on this device (storage is full or blocked). Your data is still on screen — tap Progress → Export backup now.");
+}
+function save() { if (!rawSet(KEY, JSON.stringify(S))) warnSave(); }
+function saveVision() { if (!rawSet(VKEY, JSON.stringify(V))) { warnSave(); return false; } return true; }
+function loadAll() {
+  const raw = rawGet(KEY);
+  if (raw) {
+    try { const m = migrate(JSON.parse(raw)); S = m.state; if (m.newer) startupNotes.push('Your saved data is from a newer version of the app; some things may look off. Nothing was changed.'); }
+    catch (e) { rawSet(KEY + '.corrupt.' + Date.now(), raw); S = defaultState(); startupNotes.push("Your saved data couldn't be read, so a safe copy was kept and the app started fresh."); }
+  } else S = defaultState();
+  const vr = rawGet(VKEY);
+  try { V = vr ? fillDefaults(JSON.parse(vr), defaultVision()) : defaultVision(); } catch (e) { V = defaultVision(); }
+  if (!Array.isArray(V.images)) V.images = [];
+  if (!storageOK) startupNotes.push("Saving is blocked in this browser mode. Use Progress → Export backup to keep your data.");
+}
+
+/* ---------- state accessors ---------- */
+const getDay = d => S.days[d] || {};
+const mutDay = d => (S.days[d] = S.days[d] || {});
+const activityKey = d => S.swaps[d] || PLAN.weekLayout[dow(d)];
+const activityOf = d => PLAN.activities[activityKey(d)];
+const TRACKED = PLAN.meals.filter(m => m.track != null);
+const proteinGrams = src => (S.settings.proteinG[src.name] ?? src.g);
+const proteinTotal = d => (getDay(d).proteinLog || []).reduce((a, x) => a + num(x.g), 0);
+function dryActive(d) { const D = S.settings.dryJan; return d >= D.start && (d <= D.end || D.continueAfter); }
+function habitsFor(d) { return PLAN.habits.filter(h => h.onlyWhen !== 'dry' || dryActive(d)); }
+function isDone(id, day) {
+  if (id === 'meals') return TRACKED.every(m => day.meals && day.meals[m.track]);
+  if (id === 'gratitude') return !!(day.gratitude || '').trim();
+  return !!day[id];
+}
+function dayStats(d) {
+  const day = getDay(d), hs = habitsFor(d), done = hs.filter(h => isDone(h.id, day)).length;
+  const mvd = PLAN.minimumViableDay.filter(id => hs.some(h => h.id === id)).every(id => isDone(id, day));
+  return { done, total: hs.length, mvd, any: done > 0 };
+}
+function firstTrackedDate(today) { const ks = Object.keys(S.days).sort(); return ks.length && ks[0] < PLAN.startDate ? ks[0] : PLAN.startDate; }
+function streak(today) {
+  const first = firstTrackedDate(today);
+  if (today < first) return { current: 0, best: 0 };
+  return streakInfo(d => dayStats(d).mvd, first, today, PLAN.graceDaysPerWeek);
+}
+function ctx(date) {                   // plan context for the Workout tab (month/week with manual override)
+  const r = resolvePlanDate(PLAN, date), o = S.settings.override || {};
+  const month = PLAN.months.find(m => m.id === o.month) || r.month;
+  return { ...r, month, week: o.week || r.weekInMonth, overridden: !!(o.month || o.week) };
+}
+
+/* ---------- lifting data ---------- */
+// S.lifts[date] = { mode, finished, entries: { "slotIndex|exerciseKey": { ex, sets:[{w,r,done}] } } }
+const entryKey = (i, ex) => `${i}|${ex}`;
+function sessionsFor(ex) {             // all logged sessions of one exercise, oldest first
+  const out = [];
+  for (const d of Object.keys(S.lifts).sort()) for (const e of Object.values(S.lifts[d].entries || {}))
+    if (e.ex === ex && (e.sets || []).some(s => s.done)) out.push({ date: d, mode: S.lifts[d].mode, sets: e.sets.filter(s => s.done) });
+  return out;
+}
+const lastBefore = (ex, date) => sessionsFor(ex).filter(s => s.date < date).pop() || null;
+const chosenEx = (month, i, mode) => {
+  const slot = month.slots[i], opts = slot[mode], c = S.settings.exChoice[`${month.id}:${i}:${mode}`];
+  return opts.includes(c) ? c : opts[0];
+};
+function getEntry(date, i, ex, nSets, slot) {
+  const saved = S.lifts[date]?.entries?.[entryKey(i, ex)];
+  const last = lastBefore(ex, date);
+  const sets = [];
+  for (let k = 0; k < nSets; k++) {
+    const s = saved?.sets?.[k], l = last ? last.sets[Math.min(k, last.sets.length - 1)] : null;
+    sets.push(s || { w: l ? l.w : 0, r: l ? l.r : slot.reps[0], done: false });
+  }
+  return { ex, sets };
+}
+function mutEntry(date, i, ex, nSets, slot, fn) {
+  const e = getEntry(date, i, ex, nSets, slot); fn(e);
+  const L = (S.lifts[date] = S.lifts[date] || { mode: S.settings.mode, entries: {} });
+  L.mode = S.settings.mode; L.entries[entryKey(i, ex)] = e; save();
+}
+
+/* ---------- UI plumbing ---------- */
+const UI = { tab: 'today', checkDate: null, ideaTab: 'workout', ideaCat: 'All', onlyFav: false };
+const TABS = [
+  ['today','Today','<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'],
+  ['workout','Workout','<path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>'],
+  ['checkin','Check-in','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>'],
+  ['ideas','Ideas','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3z"/>'],
+  ['vision','Vision','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'],
+  ['progress','Progress','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']
+];
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 5000); }
+function modal(html) { $('#sheet').innerHTML = html + '<button class="btn soft block" style="margin-top:14px" data-act="closemodal">Close</button>'; $('#modal').classList.add('open'); }
+function closeModal() { $('#modal').classList.remove('open'); }
+function ask(msg, okLabel = 'Yes, continue', danger = false) {
+  return new Promise(res => {
+    $('#sheet').innerHTML = `<p style="font-size:1.05rem">${esc(msg)}</p><div class="grid2"><button class="btn soft" id="askNo">Cancel</button><button class="btn ${danger ? 'danger' : ''}" id="askYes">${esc(okLabel)}</button></div>`;
+    $('#modal').classList.add('open');
+    $('#askNo').onclick = () => { closeModal(); res(false); }; $('#askYes').onclick = () => { closeModal(); res(true); };
+  });
+}
+function render() {
+  const y = window.scrollY;
+  $('#nav').innerHTML = TABS.map(([id, label, svg]) => `<button data-act="tab" data-tab="${id}" ${UI.tab === id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>${label}</button>`).join('');
+  let html; try { html = VIEWS[UI.tab](); } catch (e) { console.error(e); html = `<div class="card"><h3>Something went wrong showing this screen</h3><p class="muted">Your data is safe. Try another tab, or reload.</p><p class="small muted">${esc(e.message)}</p></div>`; }
+  $('#view').innerHTML = html; window.scrollTo(0, y);
+}
+function go(tab) { UI.tab = tab; history.replaceState(null, '', '#' + tab); window.scrollTo(0, 0); render(); }
+function sparkline(pts, unit = '') {
+  if (!pts.length) return '<p class="muted small">No data yet — it will appear here after your first entries.</p>';
+  const W = 300, H = 90, p = 8, vs = pts.map(x => x.v); let lo = Math.min(...vs), hi = Math.max(...vs); if (lo === hi) { lo -= 1; hi += 1; }
+  const X = i => pts.length === 1 ? W / 2 : p + i * (W - 2*p) / (pts.length - 1), Y = v => H - p - (v - lo) * (H - 2*p) / (hi - lo);
+  const path = pts.map((x, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(x.v).toFixed(1)}`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="spark" role="img" aria-label="Trend chart"><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="4" fill="var(--accent)"/>`).join('')}</svg>
+  <div class="sparklbl"><span>${esc(pts[0].label)}: ${pts[0].v}${unit}</span><span>best ${Math.max(...vs)}${unit}</span><span>${esc(pts[pts.length-1].label)}: ${pts[pts.length-1].v}${unit}</span></div>`;
+}
+
+/* ---------- theme ---------- */
+function allPalettes() { return [...PLAN.palettes, ...V.customPalettes]; }
+function applyTheme() {
+  const pal = allPalettes().find(p => p.id === S.settings.palette) || PLAN.palettes[0], r = document.documentElement;
+  r.style.setProperty('--accent', pal.accent); r.style.setProperty('--accent2', pal.accent2); r.style.setProperty('--tint', pal.tint);
+  r.style.setProperty('--on', lum(pal.accent) > .45 ? '#1a1a1a' : '#fff');
+  const t = S.settings.theme, dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  r.dataset.mode = dark ? 'dark' : 'light';
+  $('meta[name=theme-color]').setAttribute('content', pal.accent);
+}
+
+/* ---------- shared view pieces ---------- */
+function habitList(date, mvdStar = true) {
+  const day = getDay(date), act = activityOf(date);
+  return habitsFor(date).map(h => {
+    const on = isDone(h.id, day), label = h.id === 'workout' ? `${act.emoji} ${act.label}` : h.label;
+    let sub = h.sub;
+    if (h.id === 'protein') sub = `${proteinTotal(date)} / ${PLAN.nutrition.proteinLow}+ g logged`;
+    if (h.id === 'dry') sub = dryLabel(date);
+    const star = mvdStar && PLAN.minimumViableDay.includes(h.id) ? ' mvd' : '';
+    const ro = h.id === 'gratitude' ? 'data-act="goto" data-tab="checkin"' : `data-act="tog" data-id="${h.id}" data-date="${date}"`;
+    const meals = h.id === 'meals' ? `<div class="meals3">${TRACKED.map(m => `<button class="chip ${day.meals?.[m.track] ? 'on' : ''}" data-act="meal" data-i="${m.track}" data-date="${date}">${esc(m.label.split(' ')[0])}</button>`).join('')}</div>` : '';
+    return `<button class="hab ${on ? 'on' : ''}${star}" data-hab="${h.id}" aria-pressed="${on}" ${h.id === 'meals' ? 'data-act="noop"' : ro}><span class="chk">✓</span><span class="grow"><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>${meals}`;
+  }).join('');
+}
+function dryLabel(d) {
+  const D = S.settings.dryJan, total = dayNum(D.end) - dayNum(D.start) + 1;
+  if (d < D.start) return `Starts ${shortDate(D.start)}`;
+  const n = dayNum(d) - dayNum(D.start) + 1;
+  return n <= total ? `Day ${n} of ${total}` : `Day ${n} — continuing 🎉`;
+}
+function nextMealInfo(date, now) {
+  const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }, nowM = now.getHours() * 60 + now.getMinutes();
+  const lift = !!activityOf(date).isLift, list = PLAN.meals.filter(m => !m.when || (m.when === 'lift' && lift)).sort((a, b) => mins(a.time) - mins(b.time));
+  const day = getDay(date);
+  const overdue = list.find(m => m.track != null && mins(m.time) <= nowM && !(day.meals && day.meals[m.track]));
+  if (overdue) return { warn: true, text: `🍽️ ${overdue.label} was due at ${fmtTime(overdue.time)} — eat, then tick it off.` };
+  const up = list.find(m => mins(m.time) > nowM);
+  if (up) { const d = mins(up.time) - nowM, w = d >= 60 ? `${Math.floor(d/60)} h ${d%60} min` : `${d} min`;
+    return { warn: false, text: `🍽️ Next: <b>${esc(up.label)}</b> at ${fmtTime(up.time)} (in ${w})${up.protein ? ' · aim for ' + esc(up.protein) + ' protein' : ''}` }; }
+  return { warn: false, text: '✅ All of today\'s meals are behind you. Nice rhythm.' };
+}
+const weekDates = n => Array.from({ length: 7 }, (_, i) => addDays(PLAN.startDate, (n - 1) * 7 + i));
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+const VIEWS = {};
+
+VIEWS.today = () => {
+  const date = todayStr(), c = ctx(date), day = getDay(date), act = activityOf(date), st = streak(date), now = new Date();
+  const hr = now.getHours(), greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  const hdr = V.images.find(i => i.id === V.headerId);
+  const phase = c.status === 'before' ? `Your plan starts ${longDate(PLAN.startDate)} — ${c.daysUntilStart} day${c.daysUntilStart === 1 ? '' : 's'} to go`
+    : c.status === 'after' ? 'Plan complete 🎉 — add Month 4 in the data block, or keep going with Month 3'
+    : `${esc(c.month.name.split('·')[0].trim())} · Week ${c.weekOverall} of ${PLAN.months.reduce((a, m) => a + Math.ceil((dayNum(m.end) - dayNum(m.start) + 1) / 7), 0)}`;
+  const why = V.images.filter(i => i.why), w = why.length ? why[((dayNum(date) % why.length) + why.length) % why.length] : null;
+  const quote = PLAN.quotes[((dayNum(date) % PLAN.quotes.length) + PLAN.quotes.length) % PLAN.quotes.length];
+  const pt = proteinTotal(date), pPct = clamp(pt / PLAN.nutrition.proteinLow * 100, 0, 100);
+  const meals = TRACKED.filter(m => day.meals?.[m.track]).length, nm = nextMealInfo(date, now);
+  const added = (day.ideas || []).map(id => allIdeas().find(i => i.id === id)).filter(Boolean);
+  const stk = st.current === 0 ? 'Day one starts now' : `🔥 ${st.current}-day streak`;
+  const restart = st.current === 0 && st.best > 0 ? `<div class="banner warn"><b>Fresh start.</b> A pause isn't failure. Today's minimum: ${PLAN.minimumViableDay.map(id => esc(PLAN.habits.find(h => h.id === id).label.toLowerCase())).join(', ')}. That's all it takes to begin again.</div>` : '';
+  return `${startupNotes.map(n => `<div class="banner warn" style="margin-top:10px">${esc(n)}</div>`).join('')}${planProblemsBanner()}
+  <section class="hero ${hdr ? 'img' : ''}" ${hdr ? `style="background-image:url('${esc(hdr.src)}')"` : ''}>
+    <div class="date">${longDate(date)}</div><h1>${greet} ✨</h1>
+    <span class="badge">${phase}</span><span class="badge">${stk}</span>
+  </section>
+  ${w ? `<div class="why"><img src="${esc(w.src)}" alt="${esc(w.caption || 'My why')}"><div class="cap">${esc(w.caption || 'Why I\'m doing this')}</div></div>` : `<div class="why q">“${esc(quote)}”</div>`}
+  ${restart}
+  <div class="banner ${nm.warn ? 'warn' : ''}" id="nextmeal" style="margin:10px 0">${nm.text}</div>
+  <div class="card"><div class="row"><div style="font-size:2rem">${act.emoji}</div><div class="grow"><h3>${esc(act.label)}</h3><p class="muted small">${esc(act.desc)}</p></div></div>
+    <div class="row wrap" style="margin-top:10px">${act.isLift ? `<button class="btn grow" data-act="goto" data-tab="workout">Start workout</button>` : ''}
+    <select class="grow" data-ch="swap" aria-label="Swap today's activity">${Object.entries(PLAN.activities).map(([k, a]) => `<option value="${k}" ${k === activityKey(date) ? 'selected' : ''}>${k === activityKey(date) ? 'Today: ' : 'Swap to: '}${esc(a.label)}</option>`).join('')}</select></div></div>
+  <div class="grid2">
+    <button class="card stat" style="border:1.5px solid ${day.steps ? 'var(--accent)' : 'var(--line)'};font:inherit;color:inherit" data-act="tog" data-id="steps" data-date="${date}"><b>${day.steps ? '✓' : '👟'}</b>10,000 steps<div class="small muted">${day.steps ? 'Done!' : 'Tap when done'}</div></button>
+    <button class="card stat" style="border:1.5px solid ${meals === TRACKED.length ? 'var(--accent)' : 'var(--line)'};font:inherit;color:inherit" data-act="goto" data-tab="checkin"><b>${meals}/${TRACKED.length}</b>Meals<div class="small muted">on schedule</div></button>
+  </div>
+  <div class="card"><div class="row between"><h3>Protein</h3><span><b>${pt}</b> / ${PLAN.nutrition.proteinLow}–${PLAN.nutrition.proteinHigh} g</span></div><div class="bar" style="margin:8px 0"><i style="width:${pPct}%"></i></div><button class="btn soft sm" data-act="goto" data-tab="checkin">+ Log protein</button></div>
+  ${added.length ? `<div class="card"><h3>From my ideas today</h3>${added.map(i => `<div class="row between" style="margin-top:8px"><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a><button class="chip" data-act="rmtoday" data-id="${i.id}">✕</button></div>`).join('')}</div>` : ''}
+  <h2>Check-in at a glance</h2>${habitList(date)}<p class="small muted">★ = minimum viable day: do these and your streak lives on.</p>`;
+};
+function planProblemsBanner() { const p = validatePlan(PLAN); return p.length ? `<div class="banner warn" style="margin-top:10px"><b>Your plan data needs a fix:</b> ${esc(p[0])}${p.length > 1 ? ` (+${p.length - 1} more — see Progress → Run self-tests)` : ''}</div>` : ''; }
+
+VIEWS.workout = () => {
+  const date = todayStr(), c = ctx(date), month = c.month, nSets = setsFor(month, c.week), mode = S.settings.mode, act = activityOf(date);
+  const liftDays = Object.keys(PLAN.weekLayout).filter(d => PLAN.activities[PLAN.weekLayout[d]].isLift).map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(d => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(' & ');
+  const finished = S.lifts[date]?.finished;
+  return `<h2 style="margin-top:18px">${esc(month.name)}</h2>
+  <p class="muted">Week ${c.week} · <b>${nSets} sets</b> per move${c.status === 'before' ? ` · preview (plan starts ${shortDate(PLAN.startDate)})` : ''}</p>
+  <p class="small">${esc(month.note)}</p>
+  ${act.isLift ? '' : `<div class="banner">Today is <b>${esc(act.label)}</b>. Lifting days are ${liftDays}. You can still log a session here.</div>`}
+  <div class="seg" style="margin:12px 0" role="group" aria-label="Where are you training"><button class="${mode === 'gym' ? 'on' : ''}" data-act="mode" data-m="gym">🏢 Gym</button><button class="${mode === 'home' ? 'on' : ''}" data-act="mode" data-m="home">🏠 Home / dumbbells</button></div>
+  <details class="card"><summary style="min-height:40px;display:flex;align-items:center;cursor:pointer"><b>Month &amp; week</b>&nbsp;<span class="muted small">(automatic — tap to override)</span></summary>
+    <div class="grid2"><div><label class="f">Month</label><select data-ch="ovmonth"><option value="">Auto</option>${PLAN.months.map(m => `<option value="${m.id}" ${S.settings.override.month === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></div>
+    <div><label class="f">Week</label><select data-ch="ovweek"><option value="">Auto</option>${[1,2,3,4].map(w => `<option value="${w}" ${S.settings.override.week === w ? 'selected' : ''}>Week ${w}</option>`).join('')}</select></div></div></details>
+  <p class="small muted">Warm up 5 minutes first. Rest 60–90 seconds between sets. Stop and get help for sharp pain, tingling or dizziness.</p>
+  ${month.slots.map((slot, i) => moveCard(date, month, slot, i, nSets, mode)).join('')}
+  <button class="btn block" style="margin:14px 0" data-act="finish">${finished ? '✓ Workout finished — tap to undo' : 'Finish workout'}</button>`;
+};
+function moveCard(date, month, slot, i, nSets, mode) {
+  const ex = chosenEx(month, i, mode), E = PLAN.exercises[ex], e = getEntry(date, i, ex, nSets, slot), unit = E.unit === 'steps' ? 'steps' : 'reps';
+  const last = lastBefore(ex, date), cur = sessionsFor(ex).pop();
+  const nudge = progressionNudge(cur ? cur.sets : null, slot.reps, nSets, E.inc, month.progression, E.bw);
+  const opts = slot[mode];
+  return `<div class="card move" data-i="${i}" data-ex="${ex}" data-n="${nSets}">
+    <h3><span>${i + 1}. ${esc(slot.slot)}</span><span class="target">${nSets} × ${slot.reps[0]}–${slot.reps[1]}${unit === 'steps' ? ' steps' : ''}${slot.perSide ? ' / side' : ''}</span></h3>
+    ${opts.length > 1 ? `<select data-ch="exchoice" aria-label="Choose exercise">${opts.map(o => `<option value="${o}" ${o === ex ? 'selected' : ''}>${esc(PLAN.exercises[o].name)}</option>`).join('')}</select>` : `<p><b>${esc(E.name)}</b></p>`}
+    <div class="last">${last ? `Last time (${shortDate(last.date)}): ${last.sets.map(s => E.bw ? `${s.r}` : `${s.w}×${s.r}`).join(', ')}${E.bw ? ' reps' : ' lb'}` : 'First time — pick a comfortable weight.'}</div>
+    ${nudge ? `<div class="nudge">💪 You hit the top of the range on every set. <b>Add weight next time: +${nudge.add} lb → ${nudge.to} lb.</b></div>` : ''}
+    ${month.progression ? '' : (E.bw ? '' : '')}
+    ${e.sets.map((s, k) => `<div class="setrow ${s.done ? 'done' : ''}" data-k="${k}">
+      <button class="setn" data-act="setdone" aria-pressed="${!!s.done}" aria-label="Mark set ${k + 1} done">${s.done ? '✓' : k + 1}</button>
+      ${E.bw ? `<div class="unitlbl">bodyweight</div>` : `<div><div class="stp"><button data-act="step" data-f="w" data-d="-${E.step}" aria-label="Less weight">−</button><input type="number" inputmode="decimal" step="any" value="${s.w}" data-ch="setval" data-f="w" aria-label="Weight in pounds"><button data-act="step" data-f="w" data-d="${E.step}" aria-label="More weight">+</button></div><div class="unitlbl">lb</div></div>`}
+      <div><div class="stp"><button data-act="step" data-f="r" data-d="-${E.repStep || 1}" aria-label="Fewer">−</button><input type="number" inputmode="numeric" value="${s.r}" data-ch="setval" data-f="r" aria-label="${unit}"><button data-act="step" data-f="r" data-d="${E.repStep || 1}" aria-label="More">+</button></div><div class="unitlbl">${unit}</div></div></div>`).join('')}
+    <details class="how"><summary>How to do it</summary><ul>${E.cues.map(q => `<li>${esc(q)}</li>`).join('')}</ul></details>
+    <button class="btn ghost sm" style="margin-top:8px" data-act="history" data-ex="${ex}">History &amp; trend</button></div>`;
+}
+
+VIEWS.checkin = () => {
+  const today = todayStr(), date = UI.checkDate || today, day = getDay(date), N = PLAN.nutrition;
+  const pt = proteinTotal(date), log = day.proteinLog || [], st = streak(today), wkNow = Math.floor((dayNum(today) - dayNum(PLAN.startDate)) / 7) + 1;
+  const D = S.settings.dryJan, lift = !!activityOf(date).isLift;
+  const sched = PLAN.meals.filter(m => !m.when || (m.when === 'lift' && lift)).sort((a, b) => a.time.localeCompare(b.time));
+  const wk = weekDates(clamp(wkNow, 1, 99)).filter(d => d <= today), ws = wk.map(d => dayStats(d));
+  const cnt = id => wk.filter(d => isDone(id, getDay(d))).length;
+  return `<div class="row between" style="margin-top:18px"><button class="btn soft sm" data-act="daynav" data-d="-1" aria-label="Previous day">‹</button><h2 style="margin:0">${date === today ? 'Today · ' : ''}${longDate(date)}</h2><button class="btn soft sm" data-act="daynav" data-d="1" ${date >= today ? 'disabled style="opacity:.3"' : ''} aria-label="Next day">›</button></div>
+  <p class="muted small">Check off what you actually did. ${date !== today ? 'Backfilling a past day is fine.' : ''}</p>
+  ${habitList(date)}
+  <div class="card"><label class="f" for="gr">🙏 One line of gratitude</label><input type="text" id="gr" data-in="txt" data-f="gratitude" data-date="${date}" value="${esc(day.gratitude || '')}" placeholder="Today I'm grateful for…" maxlength="200">
+    <label class="f" for="it">🌬️ Mindful intention (optional)</label><input type="text" id="it" data-in="txt" data-f="intention" data-date="${date}" value="${esc(day.intention || '')}" placeholder="Today I will move with…" maxlength="200"></div>
+  <h2>Protein tracker</h2>
+  <div class="card"><div class="row between"><span><b style="font-size:1.4rem">${pt}</b> g</span><span class="muted">target ${N.proteinLow}–${N.proteinHigh} g</span></div>
+    <div class="bar" style="margin:8px 0"><i style="width:${clamp(pt / N.proteinLow * 100, 0, 100)}%"></i></div>
+    <p class="small muted">${esc(N.rationale)} ${esc(N.disclaimer)}</p>
+    <div class="row wrap" style="gap:6px">${N.sources.map((s, i) => `<button class="chip" data-act="addprotein" data-i="${i}" data-date="${date}">${esc(s.name)} +${proteinGrams(s)}g</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><input type="number" inputmode="numeric" id="pcustom" placeholder="Other grams" aria-label="Custom grams"><button class="btn" data-act="addcustom" data-date="${date}">Add</button></div>
+    ${log.length ? `<div style="margin-top:10px">${log.map((x, i) => `<div class="row between small" style="padding:4px 0;border-top:1px solid var(--line)"><span>${esc(x.name)} · ${x.g} g</span><button class="chip" data-act="rmprotein" data-i="${i}" data-date="${date}" aria-label="Remove">✕</button></div>`).join('')}</div>` : ''}</div>
+  <h2>Meal timing</h2>
+  <div class="card">${sched.map(m => `<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span><b>${fmtTime(m.time)}</b> ${esc(m.label)}${m.note ? `<br><small class="muted">${esc(m.note)}</small>` : ''}</span><span class="tag">${esc(m.protein || '')}</span></div>`).join('')}
+    <details class="how"><summary>Typical meals &amp; protein estimates</summary><ul>${PLAN.typicalMeals.map(t => `<li><b>${esc(t.meal)}:</b> ${esc(t.name)} — ~${esc(t.g)} g</li>`).join('')}</ul></details></div>
+  <h2>Dry January</h2>
+  <div class="card"><b>${dryActive(date) || date < D.start ? dryLabel(date) : 'Finished'}</b><p class="small muted">${shortDate(D.start)} → ${shortDate(D.end)}${D.continueAfter ? ' · continuing afterwards' : ''}. Alcohol-free days logged: <b>${dryCount(today)}</b>. Change dates or continue after in Progress → Settings.</p></div>
+  <h2>Measurements &amp; notes (optional)</h2>
+  <div class="card"><label class="f" for="wt">Weight (lb)</label><input type="number" inputmode="decimal" step="any" id="wt" data-in="txt" data-f="weight" data-date="${date}" value="${esc(day.weight || '')}" placeholder="e.g. 129.5">
+    <label class="f" for="nt">Notes — how I feel, measurements…</label><textarea id="nt" data-in="txt" data-f="note" data-date="${date}" maxlength="600">${esc(day.note || '')}</textarea></div>
+  <h2>This week</h2>
+  <div class="card"><div class="grid2"><div class="stat"><b>${ws.filter(s => s.mvd).length}/${wk.length}</b>minimum days</div><div class="stat"><b>🔥 ${st.current}</b>streak (best ${st.best})</div></div>
+    <p class="small muted" style="margin-top:8px">Steps ${cnt('steps')} · Workouts ${cnt('workout')} · Protein ${cnt('protein')} · Meals ${cnt('meals')} · Reading ${cnt('read')} · Gratitude ${cnt('gratitude')}</p></div>
+  <h2>12-week view</h2><div class="card">${weeksGrid(today, wkNow)}<p class="small muted">● full = minimum day done · ◐ some done · ○ nothing logged</p></div>`;
+};
+const dryCount = today => { const D = S.settings.dryJan; let n = 0; for (let d = D.start; d <= today && (d <= D.end || D.continueAfter); d = addDays(d, 1)) if (getDay(d).dry) n++; return n; };
+function weeksGrid(today, wkNow) {
+  const total = PLAN.months.reduce((a, m) => a + Math.ceil((dayNum(m.end) - dayNum(m.start) + 1) / 7), 0);
+  let h = '';
+  for (let w = 1; w <= total; w++) {
+    const ds = weekDates(w), past = ds.filter(d => d <= today), pct = past.length ? Math.round(past.reduce((a, d) => { const s = dayStats(d); return a + s.done / s.total; }, 0) / past.length * 100) : null;
+    h += `<div class="wk ${w === wkNow ? 'cur' : ''}"><span class="small"><b>Wk ${w}</b></span><div class="dots">${ds.map(d => { if (d > today) return '<span class="dot"></span>'; const s = dayStats(d); return `<span class="dot ${s.mvd ? 'full' : s.any ? 'half' : 'miss'}" title="${shortDate(d)}"></span>`; }).join('')}</div><span class="small muted">${pct == null ? '–' : pct + '%'}</span></div>`;
+  }
+  return h;
+}
+
+const allIdeas = () => [...PLAN.ideas.workout.map(i => ({ ...i, kind:'workout' })), ...PLAN.ideas.food.map(i => ({ ...i, kind:'food' }))].map(i => ({ ...i, id: i.url.split('/').filter(Boolean).pop() }));
+VIEWS.ideas = () => {
+  const kind = UI.ideaTab, list = allIdeas().filter(i => i.kind === kind), cats = ['All', ...new Set(list.map(i => i.cat))];
+  const shown = list.filter(i => (UI.ideaCat === 'All' || i.cat === UI.ideaCat) && (!UI.onlyFav || S.favorites.includes(i.id)));
+  const date = todayStr(), added = getDay(date).ideas || [];
+  return `<h2 style="margin-top:18px">Ideas</h2>
+  <div class="banner small">${esc(PLAN.ideas.note)}</div>
+  <div class="seg" style="margin:12px 0"><button class="${kind === 'workout' ? 'on' : ''}" data-act="ideatab" data-k="workout">Workout ideas</button><button class="${kind === 'food' ? 'on' : ''}" data-act="ideatab" data-k="food">Food ideas</button></div>
+  <div class="row wrap" style="gap:6px;margin-bottom:8px">${cats.map(c => `<button class="chip ${UI.ideaCat === c && !UI.onlyFav ? 'on' : ''}" data-act="ideacat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}<button class="chip ${UI.onlyFav ? 'on' : ''}" data-act="onlyfav">★ Favorites</button></div>
+  ${shown.length ? shown.map(i => `<div class="card idea"><div class="row between"><h3 class="grow">${esc(i.title)}</h3><button class="star" data-act="fav" data-id="${i.id}" aria-label="Favorite" aria-pressed="${S.favorites.includes(i.id)}">${S.favorites.includes(i.id) ? '★' : '☆'}</button></div>
+    <div class="muted small">${i.by ? 'by ' + esc(i.by) + ' · ' : ''}<span class="tag">${esc(i.cat)}</span></div>
+    <div class="row"><a class="btn sm" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a><button class="btn soft sm" data-act="addtoday" data-id="${i.id}" ${added.includes(i.id) ? 'disabled' : ''}>${added.includes(i.id) ? 'Added ✓' : '+ Add to today'}</button></div></div>`).join('') : '<p class="muted center">Nothing here yet. Tap ☆ on an idea to save it.</p>'}
+  ${kind === 'food' ? `<h2>Staples to keep stocked</h2><div class="card row wrap" style="gap:6px">${PLAN.ideas.staples.map(s => `<button class="chip ${S.staples[s] ? 'on' : ''}" data-act="staple" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div><p class="small muted">Tap what you already have; the rest is your shopping list.</p>` : ''}`;
+};
+
+VIEWS.vision = () => {
+  const P = V.pinterest, valid = /^https?:\/\/([a-z0-9-]+\.)*(pinterest\.[a-z.]+|pin\.it)\//i.test(P.link);
+  return `<h2 style="margin-top:18px">Vision board</h2>
+  <p class="muted small">Add screenshots or saved images from your Pinterest board. They stay on this device. Pick one as your header, mark some as "why" images, and pull a color theme from any of them.</p>
+  <div class="card"><label class="btn block" style="display:flex;align-items:center;justify-content:center">📷 Upload images<input type="file" accept="image/*" multiple data-ch="upload" class="hide"></label>
+    <label class="f" for="vurl">…or paste an image link</label><div class="row"><input type="url" id="vurl" placeholder="https://…jpg"><button class="btn" data-act="addurl">Add</button></div>
+    <p class="small muted">Uploads are shrunk to save space. About ${V.images.length} saved.</p></div>
+  ${V.images.length ? `<div class="vgrid">${V.images.map(i => `<div class="tile"><img src="${esc(i.src)}" alt="${esc(i.caption || 'Vision image')}" loading="lazy">
+    <div class="in"><input type="text" value="${esc(i.caption || '')}" placeholder="Caption (your why)" data-in="vcap" data-id="${i.id}" maxlength="80" style="min-height:38px;margin-bottom:6px">
+    <div class="row wrap" style="gap:4px"><button class="btn sm ${V.headerId === i.id ? '' : 'soft'}" data-act="vheader" data-id="${i.id}">Header</button><button class="btn sm ${i.why ? '' : 'soft'}" data-act="vwhy" data-id="${i.id}">Why</button><button class="btn sm soft" data-act="vpalette" data-id="${i.id}">Palette</button><button class="btn sm soft" data-act="vremove" data-id="${i.id}">Remove</button></div></div></div>`).join('')}</div>` : '<p class="muted center">No images yet — add a few that make you feel something.</p>'}
+  <h2>App colors</h2><div class="card"><div class="row wrap" style="gap:12px">${allPalettes().map(p => `<button class="pal ${S.settings.palette === p.id ? 'on' : ''}" style="--a:${p.accent};--b:${p.accent2}" data-act="palette" data-id="${p.id}" aria-label="${esc(p.name)}" title="${esc(p.name)}"></button>`).join('')}</div>
+    <p class="small muted">Tap "Palette" on any image above to pull colors from it.</p></div>
+  <h2>Pinterest board</h2><div class="card"><p class="small muted">Pinterest doesn't let apps show private boards. Paste your board link to open it here. If your board is <b>public</b> you can also embed it (this loads Pinterest's own script).</p>
+    <input type="url" id="plink" value="${esc(P.link)}" data-in="plink" placeholder="https://www.pinterest.com/you/board-name/">
+    <label class="row" style="margin-top:10px"><input type="checkbox" data-ch="pembed" ${P.embed ? 'checked' : ''} style="width:26px;height:26px"> My board is public — embed it below</label>
+    ${valid ? `<p><a href="${esc(P.link)}" target="_blank" rel="noopener noreferrer">Open board ↗</a></p>` : ''}
+    ${P.embed && valid ? `<div id="pinwrap" style="margin-top:8px"><a data-pin-do="embedBoard" data-pin-board-width="400" data-pin-scale-height="320" data-pin-scale-width="80" href="${esc(P.link)}"></a></div>` : ''}</div>`;
+};
+
+VIEWS.progress = () => {
+  const ws = Object.keys(S.days).sort().filter(d => num(S.days[d].weight) > 0).map(d => ({ label: shortDate(d), v: num(S.days[d].weight) }));
+  const lastW = ws.length ? ws[ws.length - 1].v : null, tr = todayStr(), st = streak(tr);
+  const exs = Object.keys(PLAN.exercises).map(k => ({ k, ss: sessionsFor(k) })).filter(x => x.ss.length);
+  const D = S.settings.dryJan, used = (rawGet(KEY) || '').length + (rawGet(VKEY) || '').length;
+  return `<h2 style="margin-top:18px">Progress</h2>
+  <div class="grid2"><div class="card stat"><b>🔥 ${st.current}</b>current streak<div class="small muted">best ${st.best}</div></div><div class="card stat"><b>${lastW ?? '–'}</b>lb latest<div class="small muted">${lastW ? 'BMI ' + bmi(lastW, PLAN.heightIn) : 'log in Check-in'}</div></div></div>
+  <div class="card"><h3>Weight trend</h3>${sparkline(ws, ' lb')}<p class="small muted">Weight is one signal among many — strength, energy and mood count too.</p></div>
+  <h2>Strength history</h2><div class="card">${exs.length ? exs.map(x => { const E = PLAN.exercises[x.k], best = x.ss.reduce((a, s) => Math.max(a, ...s.sets.map(t => E.bw ? num(t.r) : num(t.w))), 0);
+    return `<button class="hab" data-act="history" data-ex="${x.k}"><span class="grow"><b>${esc(E.name)}</b><small>${x.ss.length} session${x.ss.length > 1 ? 's' : ''}</small></span><b>${best}${E.bw ? ' reps' : ' lb'}</b></button>`; }).join('') : '<p class="muted">Log your first workout and your best lifts will show up here.</p>'}</div>
+  <h2>Settings</h2>
+  <div class="card"><label class="f">Appearance</label><select data-ch="theme"><option value="auto" ${S.settings.theme === 'auto' ? 'selected' : ''}>Match my phone</option><option value="light" ${S.settings.theme === 'light' ? 'selected' : ''}>Light</option><option value="dark" ${S.settings.theme === 'dark' ? 'selected' : ''}>Dark</option></select>
+    <p class="small muted">Colors: pick a palette in the Vision tab.</p></div>
+  <div class="card"><h3>Dry January</h3><div class="grid2"><div><label class="f">Start</label><input type="date" value="${D.start}" data-ch="dry" data-f="start"></div><div><label class="f">End</label><input type="date" value="${D.end}" data-ch="dry" data-f="end"></div></div>
+    <label class="row" style="margin-top:10px"><input type="checkbox" data-ch="dry" data-f="continueAfter" ${D.continueAfter ? 'checked' : ''} style="width:26px;height:26px"> Keep going after the end date</label></div>
+  <div class="card"><h3>Protein quick-add grams</h3><div class="grid2">${PLAN.nutrition.sources.map(s => `<div><label class="f">${esc(s.name)}</label><input type="number" inputmode="numeric" value="${proteinGrams(s)}" data-ch="pg" data-n="${esc(s.name)}"></div>`).join('')}</div></div>
+  <div class="card"><h3>Meal reminders</h3>
+    <label class="row"><input type="checkbox" data-ch="remind" ${S.settings.remind ? 'checked' : ''} style="width:26px;height:26px"> Notify me at meal times</label>
+    <button class="btn soft block" style="margin-top:10px" data-act="ics">Download calendar reminders (.ics)</button>
+    <p class="small muted"><b>Honest note:</b> a web app can't wake your phone by itself. Notifications only fire while the app is open or recently active. For the most reliable reminders — especially on iPhone — add the app to your Home Screen (iOS 16.4+), and/or import the .ics file into your Calendar app, which is the dependable way to get alerts. The "next meal due" banner on Today always works while you're in the app.</p></div>
+  <div class="card"><h3>Your data</h3><p class="small muted">Stored only on this device (${Math.round(used / 1024)} KB used). Export a backup now and then — it's how you move to a new phone.</p>
+    <div class="grid2"><button class="btn" data-act="export">Export backup</button><label class="btn soft" style="display:flex;align-items:center;justify-content:center">Import backup<input type="file" accept="application/json,.json" data-ch="import" class="hide"></label></div>
+    <button class="btn danger block" style="margin-top:10px" data-act="reset">Reset everything…</button></div>
+  <div class="card"><h3>Self-tests</h3><p class="small muted">Checks the app's logic and your plan data.</p><button class="btn ghost" data-act="tests">Run self-tests</button></div>
+  <p class="small muted center">Steady 2027 · general wellness guidance, not medical advice.</p>`;
+};
+
+/* =====================================================================
+   ACTIONS (clicks) and INPUT / CHANGE handlers
+   ===================================================================== */
+const ACT = {
+  noop() {},
+  tab: el => go(el.dataset.tab), goto: el => go(el.dataset.tab), closemodal: closeModal,
+  tog(el) { const d = el.dataset.date, id = el.dataset.id, day = mutDay(d); day[id] = !day[id]; save(); render(); },
+  meal(el) { const day = mutDay(el.dataset.date); day.meals = day.meals || []; const i = +el.dataset.i; day.meals[i] = !day.meals[i]; save(); render(); },
+  mode(el) { S.settings.mode = el.dataset.m; save(); render(); },
+  setdone(el) { moveAction(el, (e, k) => { e.sets[k].done = !e.sets[k].done; }); },
+  step(el) { moveAction(el, (e, k) => { const f = el.dataset.f, s = e.sets[k]; s[f] = Math.max(0, Math.round((num(s[f]) + num(el.dataset.d)) * 100) / 100); carryDown(e, k, f); }); },
+  finish() { const d = todayStr(), L = (S.lifts[d] = S.lifts[d] || { mode: S.settings.mode, entries: {} }); L.finished = !L.finished; mutDay(d).workout = L.finished ? true : getDay(d).workout; save(); render(); toast(L.finished ? 'Workout logged. Proud of you. 🎉' : 'Marked as not finished.'); },
+  history(el) { showHistory(el.dataset.ex); },
+  daynav(el) { const t = todayStr(), d = addDays(UI.checkDate || t, +el.dataset.d); UI.checkDate = d > t ? t : d; render(); },
+  addprotein(el) { const s = PLAN.nutrition.sources[+el.dataset.i]; addProtein(el.dataset.date, s.name, proteinGrams(s)); },
+  addcustom(el) { const g = num($('#pcustom').value); if (g <= 0 || g > 500) return toast('Enter a number of grams between 1 and 500.'); addProtein(el.dataset.date, 'Other', Math.round(g)); },
+  rmprotein(el) { const day = mutDay(el.dataset.date); (day.proteinLog || []).splice(+el.dataset.i, 1); save(); render(); },
+  ideatab(el) { UI.ideaTab = el.dataset.k; UI.ideaCat = 'All'; UI.onlyFav = false; render(); },
+  ideacat(el) { UI.ideaCat = el.dataset.c; UI.onlyFav = false; render(); },
+  onlyfav() { UI.onlyFav = !UI.onlyFav; render(); },
+  fav(el) { const id = el.dataset.id, i = S.favorites.indexOf(id); i < 0 ? S.favorites.push(id) : S.favorites.splice(i, 1); save(); render(); },
+  addtoday(el) { const day = mutDay(todayStr()); day.ideas = day.ideas || []; if (!day.ideas.includes(el.dataset.id)) day.ideas.push(el.dataset.id); save(); render(); toast('Added to Today.'); },
+  rmtoday(el) { const day = mutDay(todayStr()); day.ideas = (day.ideas || []).filter(x => x !== el.dataset.id); save(); render(); },
+  staple(el) { const s = el.dataset.s; S.staples[s] = !S.staples[s]; save(); render(); },
+  palette(el) { S.settings.palette = el.dataset.id; save(); applyTheme(); render(); },
+  vheader(el) { V.headerId = V.headerId === el.dataset.id ? null : el.dataset.id; saveVision(); render(); },
+  vwhy(el) { const i = V.images.find(x => x.id === el.dataset.id); if (i) { i.why = !i.why; saveVision(); render(); } },
+  async vremove(el) { if (!await ask('Remove this image from your vision board?', 'Remove', true)) return; V.images = V.images.filter(x => x.id !== el.dataset.id); if (V.headerId === el.dataset.id) V.headerId = null; saveVision(); render(); },
+  addurl() { const u = $('#vurl').value.trim(); if (!/^https?:\/\/\S+$/i.test(u)) return toast('Paste a full image link that starts with https://'); addImage(u, 'url'); $('#vurl').value = ''; },
+  vpalette(el) { extractPalette(el.dataset.id); },
+  usepalette(el) { const cols = JSON.parse(el.dataset.cols), p = { id: 'c' + Date.now(), name: 'My board', ...paletteFromColors(cols) };
+    V.customPalettes = [...V.customPalettes.slice(-5), p]; S.settings.palette = p.id; saveVision(); save(); applyTheme(); closeModal(); render(); toast('New theme applied.'); },
+  ics() { download('steady2027-meals.ics', buildICS(PLAN, PLAN.startDate > todayStr() ? PLAN.startDate : todayStr()), 'text/calendar'); toast('Calendar file downloaded — open it to add the reminders.'); },
+  export() { if (download(`steady2027-backup-${todayStr()}.json`, buildExport(S, V), 'application/json')) toast('Backup downloaded. Keep it somewhere safe.'); },
+  async reset() {
+    if (!await ask('Delete ALL your history, check-ins, settings and vision images from this device? This cannot be undone. (Tip: export a backup first.)', 'Delete everything', true)) return;
+    if (!await ask('Really sure? Everything will be erased.', 'Yes, erase', true)) return;
+    rawSet(BKEY, JSON.stringify({ S, V })); S = defaultState(); V = defaultVision(); save(); saveVision(); applyTheme(); render(); toast('Everything was reset.'); },
+  tests() { runTestsUI(); }
+};
+function moveAction(el, fn) {
+  const card = el.closest('.move'), k = +el.closest('.setrow').dataset.k, i = +card.dataset.i, ex = card.dataset.ex, n = +card.dataset.n;
+  const month = ctx(todayStr()).month;
+  mutEntry(todayStr(), i, ex, n, month.slots[i], e => fn(e, k)); render();
+}
+function carryDown(e, k, f) {          // a new weight applies to the later sets you haven't done yet (less tapping)
+  if (f !== 'w') return; for (let j = k + 1; j < e.sets.length; j++) if (!e.sets[j].done) e.sets[j].w = e.sets[k].w;
+}
+function addProtein(d, name, g) {
+  const day = mutDay(d); day.proteinLog = day.proteinLog || []; day.proteinLog.push({ name, g });
+  if (proteinTotal(d) >= PLAN.nutrition.proteinLow) day.protein = true;
+  save(); render();
+}
+const CHANGE = {
+  swap(el) { const d = todayStr(); S.swaps[d] = el.value; if (el.value === PLAN.weekLayout[dow(d)]) delete S.swaps[d]; save(); render(); },
+  ovmonth(el) { S.settings.override.month = el.value ? +el.value : null; save(); render(); },
+  ovweek(el) { S.settings.override.week = el.value ? +el.value : null; save(); render(); },
+  exchoice(el) { const c = el.closest('.move'), m = ctx(todayStr()).month; S.settings.exChoice[`${m.id}:${c.dataset.i}:${S.settings.mode}`] = el.value; save(); render(); },
+  setval(el) { const k = +el.closest('.setrow').dataset.k, c = el.closest('.move'), i = +c.dataset.i, m = ctx(todayStr()).month;   // no re-render: keeps the keyboard/tap flow smooth
+    mutEntry(todayStr(), i, c.dataset.ex, +c.dataset.n, m.slots[i], e => { e.sets[k][el.dataset.f] = Math.max(0, num(el.value)); carryDown(e, k, el.dataset.f); }); },
+  theme(el) { S.settings.theme = el.value; save(); applyTheme(); },
+  dry(el) { const f = el.dataset.f; S.settings.dryJan[f] = el.type === 'checkbox' ? el.checked : el.value; if (S.settings.dryJan.end < S.settings.dryJan.start) S.settings.dryJan.end = S.settings.dryJan.start; save(); render(); },
+  pg(el) { const g = num(el.value); if (g > 0) S.settings.proteinG[el.dataset.n] = g; save(); },
+  remind(el) { if (!el.checked) { S.settings.remind = false; save(); return; }
+    if (!('Notification' in window)) { el.checked = false; return toast("This browser doesn't support notifications. Use the calendar (.ics) reminders instead."); }
+    Notification.requestPermission().then(p => { S.settings.remind = p === 'granted'; save(); if (p !== 'granted') toast('Notifications are blocked. You can allow them in your browser/phone settings.'); render(); }).catch(() => { el.checked = false; }); },
+  pembed(el) { V.pinterest.embed = el.checked; saveVision(); render(); if (el.checked) loadPinterest(); },
+  async upload(el) { const files = [...el.files]; el.value = ''; for (const f of files) { try { addImage(await fileToDataUrl(f), 'data'); } catch (e) { toast(e.message); } } },
+  async import(el) { const f = el.files[0]; el.value = ''; if (!f) return;
+    if (f.size > 25 * 1024 * 1024) return toast('That file is too large to be a backup.');
+    let text; try { text = await f.text(); } catch (e) { return toast("Couldn't read that file."); }
+    const r = parseImport(text); if (!r.ok) return toast(r.error);
+    if (!await ask('Replace everything on this device with the backup? Your current data will be kept as an emergency copy for now.', 'Import', false)) return;
+    rawSet(BKEY, JSON.stringify({ S, V })); S = r.state; V = r.vision; save(); saveVision(); applyTheme(); render(); toast('Backup imported.'); }
+};
+let saveT;
+const INPUT = {
+  txt(el) { const d = el.dataset.date, f = el.dataset.f; mutDay(d)[f] = el.value; clearTimeout(saveT); saveT = setTimeout(save, 300);
+    if (f === 'gratitude') { const row = $('[data-hab=gratitude]'); if (row) { const on = !!el.value.trim(); row.classList.toggle('on', on); row.setAttribute('aria-pressed', on); } } },
+  vcap(el) { const i = V.images.find(x => x.id === el.dataset.id); if (i) { i.caption = el.value; clearTimeout(saveT); saveT = setTimeout(saveVision, 400); } },
+  plink(el) { V.pinterest.link = el.value.trim(); clearTimeout(saveT); saveT = setTimeout(saveVision, 400); }
+};
+document.addEventListener('click', e => {
+  if (e.target.id === 'modal') return closeModal();
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  try { const r = ACT[el.dataset.act](el); if (r && r.catch) r.catch(err => toast('Something went wrong: ' + err.message)); } catch (err) { console.error(err); toast('Something went wrong: ' + err.message); }
+});
+document.addEventListener('change', e => { const el = e.target.closest('[data-ch]'); if (!el) return;
+  try { const r = CHANGE[el.dataset.ch](el); if (r && r.catch) r.catch(err => toast('Something went wrong: ' + err.message)); } catch (err) { console.error(err); toast('Something went wrong: ' + err.message); } });
+document.addEventListener('input', e => { const el = e.target.closest('[data-in]'); if (el) try { INPUT[el.dataset.in](el); } catch (err) { console.error(err); } });
+document.addEventListener('change', e => { if (e.target.dataset.in === 'plink') { render(); } });
+
+/* ---------- history modal ---------- */
+function showHistory(ex) {
+  const E = PLAN.exercises[ex], ss = sessionsFor(ex), top = s => Math.max(...s.sets.map(t => E.bw ? num(t.r) : num(t.w)));
+  modal(`<h3>${esc(E.name)}</h3><p class="small muted">${E.bw ? 'Best reps in a set' : 'Top-set weight (lb)'} over time</p>${sparkline(ss.map(s => ({ label: shortDate(s.date), v: top(s) })), E.bw ? '' : ' lb')}
+    ${ss.length ? [...ss].reverse().map(s => `<div class="test"><b>${shortDate(s.date)}</b> · ${s.mode}<br>${s.sets.map(t => E.bw ? `${t.r} reps` : `${t.w} lb × ${t.r}`).join(' · ')}</div>`).join('') : '<p class="muted">No sessions logged yet.</p>'}`);
+}
+
+/* ---------- vision: images & palettes ---------- */
+function addImage(src, kind) {
+  V.images.push({ id: 'i' + Date.now() + Math.floor(Math.random() * 1000), src, kind, caption: '', why: V.images.length < 3 });
+  if (!saveVision()) { V.images.pop(); return toast('That image is too big for the space left on this device. Remove an image or two, then try again.'); }
+  render();
+}
+function fileToDataUrl(file, maxDim = 900, q = 0.72) {
+  return new Promise((res, rej) => {
+    if (!file.type.startsWith('image/')) return rej(new Error('That file is not an image.'));
+    if (file.size > 20 * 1024 * 1024) return rej(new Error('That image is over 20 MB — try a smaller screenshot.'));
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const sc = Math.min(1, maxDim / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Couldn't read that image. Try a screenshot of it instead.")); };
+    img.src = url;
+  });
+}
+function extractPalette(id) {
+  const item = V.images.find(i => i.id === id); if (!item) return;
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    try { const c = document.createElement('canvas'), s = 80 / Math.max(img.width, img.height); c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+      const cols = dominantColors(g.getImageData(0, 0, c.width, c.height).data, 5), p = paletteFromColors(cols);
+      modal(`<h3>Colors from this image</h3><div class="sw">${cols.map(h => `<i style="background:${h}" title="${h}"></i>`).join('')}</div><p class="small muted">The app will use <b style="color:${p.accent}">this accent</b> and a soft tint.</p><button class="btn block" data-act="usepalette" data-cols='${JSON.stringify(cols)}'>Use as my app theme</button>`);
+    } catch (e) { toast("This image's website doesn't allow reading its colors. Download it and upload it instead."); }
+  };
+  img.onerror = () => toast("Couldn't load that image to read its colors.");
+  img.src = item.src;
+}
+let pinLoaded = false;
+function loadPinterest() { if (pinLoaded) { window.PinUtils && PinUtils.build && PinUtils.build(); return; } pinLoaded = true; const s = document.createElement('script'); s.async = true; s.src = 'https://assets.pinterest.com/js/pinit.js'; s.onerror = () => toast("Couldn't load Pinterest (are you offline?)."); document.body.appendChild(s); }
+
+function download(name, text, type) {
+  try { const u = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); return true; }
+  catch (e) { toast("Couldn't create the download: " + e.message); return false; }
+}
+
+/* ---------- meal reminders (while the app is open) ---------- */
+const notified = new Set();
+function tick() {
+  const date = todayStr(), now = new Date(), nm = $('#nextmeal');
+  if (nm && UI.tab === 'today') { const i = nextMealInfo(date, now); nm.innerHTML = i.text; nm.className = 'banner' + (i.warn ? ' warn' : ''); }
+  if (!S.settings.remind || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`, lift = !!activityOf(date).isLift;
+  PLAN.meals.filter(m => m.time === hm && (!m.when || lift)).forEach(m => {
+    const k = date + m.id; if (notified.has(k)) return; notified.add(k);
+    const body = m.protein ? `Aim for ${m.protein} protein.` : 'Time to eat.';
+    try { if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(m.label, { body, icon: 'icon-192.png', tag: k })); else new Notification(m.label, { body }); } catch (e) { toast(`${m.label}: ${body}`); }
+  });
+}
+
+/* =====================================================================
+   SELF-TESTS — open the app with "?tests" on the end of the address, or Progress → Run self-tests.
+   They only use made-up data and never touch your saved data.
+   ===================================================================== */
+function runTests() {
+  const R = [], t = (name, fn) => { try { const m = fn(); R.push({ name, ok: m === undefined || m === true, msg: typeof m === 'string' ? m : '' }); } catch (e) { R.push({ name, ok: false, msg: e.message }); } };
+  const eq = (a, b, l = '') => deepEqual(a, b) || `${l} expected ${JSON.stringify(b)} got ${JSON.stringify(a)}`;
+  const FX = { startDate:'2026-12-28', months:[
+    { id:1, start:'2026-12-28', end:'2027-01-24', setsByWeek:[2,2,3,3] }, { id:2, start:'2027-01-25', end:'2027-02-21', setsByWeek:[3,3,3,3] }, { id:3, start:'2027-02-22', end:'2027-03-21', setsByWeek:[3,3,3,3] }] };
+  t('Date → month/week: start day', () => { const r = resolvePlanDate(FX, '2026-12-28'); return eq([r.month.id, r.weekInMonth, r.weekOverall, r.status], [1, 1, 1, 'during']); });
+  t('Date → week 2 and week 3 of month 1', () => eq([resolvePlanDate(FX, '2027-01-04').weekInMonth, resolvePlanDate(FX, '2027-01-11').weekInMonth], [2, 3]));
+  t('Date → last day of month 1 is week 4', () => eq(resolvePlanDate(FX, '2027-01-24').weekInMonth, 4));
+  t('Date → month boundaries', () => eq([resolvePlanDate(FX, '2027-01-25').month.id, resolvePlanDate(FX, '2027-02-22').month.id, resolvePlanDate(FX, '2027-03-21').weekOverall], [2, 3, 12]));
+  t('Date → before and after the plan', () => { const a = resolvePlanDate(FX, '2026-12-25'), b = resolvePlanDate(FX, '2027-03-22'); return eq([a.status, a.month.id, a.daysUntilStart, b.status, b.month.id], ['before', 1, 3, 'after', 3]); });
+  t('Sets by week (2,2,3,3) and clamping', () => eq([1, 2, 3, 4, 9].map(w => setsFor(FX.months[0], w)), [2, 2, 3, 3, 3]));
+  t('Progression: top reps on all sets → add weight', () => eq(progressionNudge([{w:20,r:8,done:true},{w:20,r:8,done:true},{w:20,r:8,done:true}], [6,8], 3, 5, true, false), { add:5, to:25 }));
+  t('Progression: not all sets at top → no nudge', () => eq(progressionNudge([{w:20,r:8,done:true},{w:20,r:7,done:true},{w:20,r:8,done:true}], [6,8], 3, 5, true, false), null));
+  t('Progression: off in Month 1, off for bodyweight, needs all sets done', () => eq([
+    progressionNudge([{w:20,r:8,done:true}], [6,8], 1, 5, false, false), progressionNudge([{w:0,r:10,done:true}], [8,10], 1, 0, true, true),
+    progressionNudge([{w:20,r:8,done:true}], [6,8], 3, 5, true, false)], [null, null, null]));
+  const okSet = (...ds) => d => ds.includes(d);
+  t('Streak: 5 straight days', () => eq(streakInfo(okSet('2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05'), '2027-01-01', '2027-01-05', 1), { current:5, best:5 }));
+  t('Streak: one missed day is forgiven (grace 1)', () => eq(streakInfo(okSet('2027-01-01','2027-01-02','2027-01-04','2027-01-05'), '2027-01-01', '2027-01-05', 1), { current:4, best:4 }));
+  t('Streak: two misses within a week reset it', () => eq(streakInfo(okSet('2027-01-01','2027-01-02','2027-01-05'), '2027-01-01', '2027-01-05', 1), { current:1, best:2 }));
+  t('Streak: today unfinished does not break it', () => eq(streakInfo(okSet('2027-01-01','2027-01-02'), '2027-01-01', '2027-01-03', 1), { current:2, best:2 }));
+  t('Streak: no grace = strict', () => eq(streakInfo(okSet('2027-01-01','2027-01-03'), '2027-01-01', '2027-01-03', 0), { current:1, best:1 }));
+  t('Migration: empty/garbage becomes a fresh valid state', () => { const a = migrate({}).state, b = migrate('junk').state; return eq([a.v, typeof a.settings, b.v], [SCHEMA, 'object', SCHEMA]); });
+  t('Migration: old data (v0) keeps history, gains new fields', () => { const m = migrate({ days: { '2027-01-01': { steps: true } }, lifts: { x: { entries: {} } } }).state; return eq([m.days['2027-01-01'].steps, !!m.lifts.x, m.v, Array.isArray(m.favorites), !!m.settings.dryJan], [true, true, SCHEMA, true, true]); });
+  t('Migration: your values are never overwritten by defaults', () => eq(migrate({ v: SCHEMA, settings: { mode: 'home' } }).state.settings.mode, 'home'));
+  t('Migration: newer data is flagged, not touched', () => { const m = migrate({ v: SCHEMA + 5, days: { a: 1 } }); return eq([m.newer, m.state.days.a], [true, 1]); });
+  t('Export → import round trip', () => {
+    const st = defaultState(); st.days['2027-01-02'] = { steps: true, gratitude: 'tea ☕', proteinLog: [{ name:'Egg', g:6 }] }; st.lifts['2027-01-04'] = { mode:'home', entries: { '0|gobletSquat': { ex:'gobletSquat', sets:[{ w:20, r:8, done:true }] } } };
+    const vis = defaultVision(); vis.images.push({ id:'i1', src:'data:image/jpeg;base64,AAAA', kind:'data', caption:'why', why:true });
+    const r = parseImport(buildExport(st, vis)); return r.ok ? eq([r.state, r.vision], [st, vis]) : r.error; });
+  t('Import rejects broken, wrong or newer files', () => eq([parseImport('{nope').ok, parseImport('{"hello":1}').ok, parseImport(JSON.stringify({ app:'steady2027', state:{ v: SCHEMA + 3 } })).ok], [false, false, false]));
+  t('Palette extraction finds the dominant color', () => { const px = new Uint8ClampedArray(400); for (let i = 0; i < 100; i++) px.set(i < 70 ? [200, 30, 40, 255] : [30, 60, 200, 255], i * 4); const c = dominantColors(px, 3); const [r, , b] = hexToRgb(c[0]); return (r > 150 && b < 100 && c.length === 2) || 'got ' + c; });
+  t('Palette → accent dark enough for white text', () => { const p = paletteFromColors(['#f4e1d2', '#e8b4a0', '#2f6b5a', '#ffffff']); return lum(p.accent) < .3 || p.accent; });
+  t('BMI for 130 lb at 5′4″ is 22.3', () => eq(bmi(130, 64), 22.3));
+  t('Calendar export has every meal and valid wrapping', () => { const ics = buildICS(PLAN, '2026-12-28'); return eq([ics.startsWith('BEGIN:VCALENDAR'), ics.trim().endsWith('END:VCALENDAR'), (ics.match(/BEGIN:VEVENT/g) || []).length], [true, true, PLAN.meals.length]); });
+  t('Calendar: lifting-day snacks repeat only on lifting days', () => { const ics = buildICS(PLAN, '2026-12-28'); return /BYDAY=MO,WE/.test(ics) || 'BYDAY missing'; });
+  t('Dates: add days across a month end', () => eq([addDays('2027-01-31', 1), dow('2026-12-28')], ['2027-02-01', 1]));
+  t('YOUR PLAN DATA: no problems found', () => { const p = validatePlan(PLAN); return p.length ? p.join(' | ') : true; });
+  return R;
+}
+function runTestsUI() {
+  const R = runTests(), bad = R.filter(r => !r.ok).length;
+  modal(`<h3>${bad ? `❌ ${bad} of ${R.length} checks need attention` : `✅ All ${R.length} checks passed`}</h3>${R.map(r => `<div class="test"><span class="${r.ok ? 'pass' : 'fail'}">${r.ok ? '✓' : '✗'}</span> ${esc(r.name)}${r.msg ? `<br><small class="muted">${esc(r.msg)}</small>` : ''}</div>`).join('')}`);
+  return R;
+}
+
+/* =====================================================================
+   START
+   ===================================================================== */
+function boot() {
+  try {
+    loadAll(); applyTheme();
+    const h = location.hash.slice(1); if (TABS.some(t => t[0] === h)) UI.tab = h;
+    render();
+    if (/[?&]tests\b/.test(location.search)) runTestsUI();
+    setInterval(tick, 20000);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* offline mode just won't be available */ });
+    if (V.pinterest.embed) loadPinterest();
+  } catch (e) {
+    console.error(e);
+    $('#view').innerHTML = `<div class="card"><h3>The app hit a problem starting up</h3><p>Your saved data has NOT been deleted. Try reloading. If it keeps happening, the details below can help whoever is helping you.</p><p class="small muted">${esc(e.message)}</p></div>`;
+  }
+}
+window.addEventListener('error', e => { try { toast('Something went wrong, but your data is safe.'); } catch (x) {} });
+window.addEventListener('unhandledrejection', () => { try { toast('Something went wrong, but your data is safe.'); } catch (x) {} });
+boot();
+</script>
+</body>
+</html>
